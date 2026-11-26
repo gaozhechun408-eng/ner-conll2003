@@ -1,0 +1,2094 @@
+{
+  "predictions_file": "artifacts\\transformers\\bert_base_seed42\\test_predictions.npz",
+  "num_sentences": 3453,
+  "metrics": {
+    "micro": {
+      "precision": 0.9037088629636079,
+      "recall": 0.9195605953224664,
+      "f1": 0.911565820672697,
+      "correct": 5190.0,
+      "predicted": 5743.0,
+      "support": 5644.0
+    },
+    "per_type": {
+      "PER": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9597523219814241,
+        "f1": 0.9606445615122404,
+        "correct": 1550.0,
+        "predicted": 1612.0,
+        "support": 1615.0
+      },
+      "ORG": {
+        "precision": 0.880466472303207,
+        "recall": 0.9090909090909091,
+        "f1": 0.8945497630331752,
+        "correct": 1510.0,
+        "predicted": 1715.0,
+        "support": 1661.0
+      },
+      "LOC": {
+        "precision": 0.9349005424954792,
+        "recall": 0.9309723889555822,
+        "f1": 0.9329323308270677,
+        "correct": 1551.0,
+        "predicted": 1659.0,
+        "support": 1666.0
+      },
+      "MISC": {
+        "precision": 0.7648612945838837,
+        "recall": 0.8247863247863247,
+        "f1": 0.7936943111720356,
+        "correct": 579.0,
+        "predicted": 757.0,
+        "support": 702.0
+      }
+    }
+  },
+  "error_counts": {
+    "boundary": 83,
+    "type_confusion": 226,
+    "missed": 145,
+    "spurious": 244
+  },
+  "total_errors": 698,
+  "samples": {
+    "boundary": [
+      {
+        "category": "boundary",
+        "tokens": [
+          "Cuttitta",
+          "announced",
+          "his",
+          "retirement",
+          "after",
+          "the",
+          "1995",
+          "World",
+          "Cup",
+          ",",
+          "where",
+          "he",
+          "took",
+          "issue",
+          "with",
+          "being",
+          "dropped",
+          "from",
+          "the",
+          "Italy",
+          "side",
+          "that",
+          "faced",
+          "England",
+          "in",
+          "the",
+          "pool",
+          "stages",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 6,
+          "end": 9,
+          "text": "1995 World Cup"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 7,
+          "end": 9,
+          "text": "World Cup"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "FREESTYLE",
+          "SKIING-WORLD",
+          "CUP",
+          "MOGUL",
+          "RESULTS",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 1,
+          "end": 3,
+          "text": "SKIING-WORLD CUP"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 3,
+          "text": "CUP"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "ASIAN",
+          "CUP",
+          "GROUP",
+          "C",
+          "RESULTS",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 2,
+          "end": 4,
+          "text": "ASIAN CUP"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 6,
+          "text": "ASIAN CUP GROUP C"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "ENGLISH",
+          "F.A.",
+          "CUP",
+          "SECOND",
+          "ROUND",
+          "RESULT",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 2,
+          "end": 5,
+          "text": "ENGLISH F.A. CUP"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 3,
+          "end": 5,
+          "text": "F.A. CUP"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Result",
+          "of",
+          "an",
+          "English",
+          "F.A.",
+          "Challenge"
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 3,
+          "end": 6,
+          "text": "English F.A. Challenge"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 4,
+          "end": 6,
+          "text": "F.A. Challenge"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Lara",
+          "has",
+          "yet",
+          "to",
+          "score",
+          "a",
+          "century",
+          "since",
+          "West",
+          "Indies",
+          "arrived",
+          "in",
+          "Australia",
+          "five",
+          "weeks",
+          "ago",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 8,
+          "end": 10,
+          "text": "West Indies"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 8,
+          "end": 9,
+          "text": "West"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "West",
+          "Indies",
+          "captain",
+          "Courtney",
+          "Walsh",
+          "elected",
+          "to",
+          "bat",
+          "after",
+          "winning",
+          "the",
+          "toss",
+          "in",
+          "the",
+          "first",
+          "match",
+          "in",
+          "the",
+          "World",
+          "Series",
+          "limited",
+          "overs",
+          "competition",
+          "against",
+          "Australia",
+          "at",
+          "the",
+          "Melbourne",
+          "Cricket",
+          "Ground",
+          "on",
+          "Friday",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 27,
+          "end": 28,
+          "text": "Melbourne"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 27,
+          "end": 30,
+          "text": "Melbourne Cricket Ground"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "ARAB",
+          "CONTRACTORS",
+          "WIN",
+          "AFRICAN",
+          "CUP",
+          "WINNERS",
+          "'",
+          "CUP",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 5,
+          "end": 10,
+          "text": "AFRICAN CUP WINNERS ' CUP"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 5,
+          "end": 7,
+          "text": "AFRICAN CUP"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Result",
+          "of",
+          "the",
+          "second",
+          "leg",
+          "of",
+          "the",
+          "African",
+          "Cup",
+          "Winners",
+          "'",
+          "Cup",
+          "final",
+          "at",
+          "the",
+          "National",
+          "stadium",
+          "on",
+          "Friday",
+          ":",
+          "Arab",
+          "Contractors",
+          "(",
+          "Egypt",
+          ")",
+          "4",
+          "Sodigraf",
+          "(",
+          "Zaire",
+          ")",
+          "0",
+          "(",
+          "halftime",
+          "2-0",
+          ")"
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 15,
+          "end": 17,
+          "text": "National stadium"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 15,
+          "end": 16,
+          "text": "National"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "AMERICAN",
+          "FOOTBALL",
+          "CONFERENCE"
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 0,
+          "end": 1,
+          "text": "AMERICAN"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 2,
+          "text": "AMERICAN FOOTBALL"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "NCAA",
+          "AMERICAN",
+          "FOOTBALL-OHIO",
+          "STATE",
+          "'S",
+          "PACE",
+          "FIRST",
+          "REPEAT",
+          "LOMBARDI",
+          "AWARD",
+          "WINNER",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 2,
+          "end": 4,
+          "text": "FOOTBALL-OHIO STATE"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 1,
+          "end": 3,
+          "text": "AMERICAN FOOTBALL-OHIO"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Ohio",
+          "State",
+          "left",
+          "tackle",
+          "Orlando",
+          "Pace",
+          "became",
+          "the",
+          "first",
+          "repeat",
+          "winner",
+          "of",
+          "the",
+          "Lombardi",
+          "Award",
+          "Thursday",
+          "night",
+          "when",
+          "the",
+          "Rotary",
+          "Club",
+          "of",
+          "Houston",
+          "again",
+          "honoured",
+          "him",
+          "as",
+          "college",
+          "football",
+          "'s",
+          "lineman",
+          "of",
+          "the",
+          "year",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 19,
+          "end": 21,
+          "text": "Rotary Club"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 19,
+          "end": 23,
+          "text": "Rotary Club of Houston"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "1.",
+          "FC",
+          "Cologne",
+          "16",
+          "8",
+          "2",
+          "6",
+          "31",
+          "27",
+          "26"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 3,
+          "text": "1. FC Cologne"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 1,
+          "end": 3,
+          "text": "FC Cologne"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "28-1",
+          "Real",
+          "Madrid",
+          "Barcelona"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 1,
+          "end": 3,
+          "text": "Real Madrid"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 1,
+          "end": 4,
+          "text": "Real Madrid Barcelona"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "25-1",
+          "Barcelona",
+          "Real",
+          "Madrid"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 1,
+          "end": 2,
+          "text": "Barcelona"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 1,
+          "end": 4,
+          "text": "Barcelona Real Madrid"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "4-1",
+          "Barcelona",
+          "Barcelona"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 1,
+          "end": 2,
+          "text": "Barcelona"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 1,
+          "end": 3,
+          "text": "Barcelona Barcelona"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Real",
+          "Madrid",
+          "Barcelona"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 2,
+          "text": "Real Madrid"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 0,
+          "end": 3,
+          "text": "Real Madrid Barcelona"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "16-1",
+          "Manolo",
+          "Sanchis",
+          "14-1",
+          "Gheorghe"
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 1,
+          "end": 3,
+          "text": "Manolo Sanchis"
+        },
+        "prediction": {
+          "type": "PER",
+          "start": 2,
+          "end": 3,
+          "text": "Sanchis"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Spanish",
+          "police",
+          "will",
+          "breathalyse",
+          "fans",
+          "at",
+          "the",
+          "gates",
+          "of",
+          "the",
+          "Santiago",
+          "Bernabeu",
+          "stadium",
+          "and",
+          "ban",
+          "drunk",
+          "supporters",
+          "from",
+          "Saturday",
+          "'s",
+          "big",
+          "Real",
+          "Madrid-Barcelona",
+          "game",
+          ",",
+          "the",
+          "Madrid",
+          "daily",
+          "El",
+          "Mundo",
+          "said",
+          "on",
+          "Friday",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 10,
+          "end": 13,
+          "text": "Santiago Bernabeu stadium"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 10,
+          "end": 12,
+          "text": "Santiago Bernabeu"
+        }
+      },
+      {
+        "category": "boundary",
+        "tokens": [
+          "Sporting",
+          "Gijon",
+          "15",
+          "4",
+          "4",
+          "7",
+          "15",
+          "22",
+          "16"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "Sporting"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 0,
+          "end": 2,
+          "text": "Sporting Gijon"
+        }
+      }
+    ],
+    "type_confusion": [
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "JAPAN",
+          "GET",
+          "LUCKY",
+          "WIN",
+          ",",
+          "CHINA",
+          "IN",
+          "SURPRISE",
+          "DEFEAT",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 2,
+          "end": 3,
+          "text": "JAPAN"
+        },
+        "prediction": {
+          "type": "PER",
+          "start": 2,
+          "end": 3,
+          "text": "JAPAN"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "RUGBY",
+          "UNION",
+          "-",
+          "CUTTITTA",
+          "BACK",
+          "FOR",
+          "ITALY",
+          "AFTER",
+          "A",
+          "YEAR",
+          "."
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 3,
+          "end": 4,
+          "text": "CUTTITTA"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 3,
+          "end": 4,
+          "text": "CUTTITTA"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "LATE",
+          "GOALS",
+          "GIVE",
+          "JAPAN",
+          "WIN",
+          "OVER",
+          "SYRIA",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 5,
+          "end": 6,
+          "text": "JAPAN"
+        },
+        "prediction": {
+          "type": "PER",
+          "start": 5,
+          "end": 6,
+          "text": "JAPAN"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Cairns",
+          "8-1-35-1",
+          "(",
+          "w-2",
+          ")",
+          ",",
+          "Vaughan",
+          "9-1-55-1",
+          ",",
+          "Harris",
+          "10-0-42-5",
+          "(",
+          "w-1",
+          ")",
+          ","
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 0,
+          "end": 1,
+          "text": "Cairns"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "Cairns"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Blinker",
+          "was",
+          "fined",
+          "75,000",
+          "Swiss",
+          "francs",
+          "(",
+          "$",
+          "57,600",
+          ")",
+          "for",
+          "failing",
+          "to",
+          "inform",
+          "the",
+          "Engllsh",
+          "club",
+          "of",
+          "his",
+          "previous",
+          "commitment",
+          "to",
+          "Udinese",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 15,
+          "end": 16,
+          "text": "Engllsh"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 15,
+          "end": 16,
+          "text": "Engllsh"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "LEEDS",
+          "'",
+          "BOWYER",
+          "FINED",
+          "FOR",
+          "PART",
+          "IN",
+          "FAST-FOOD",
+          "FRACAS",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 2,
+          "end": 3,
+          "text": "LEEDS"
+        },
+        "prediction": {
+          "type": "PER",
+          "start": 2,
+          "end": 3,
+          "text": "LEEDS"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Villeurbanne",
+          "(",
+          "France",
+          ")",
+          "9",
+          "6",
+          "3",
+          "15"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "Villeurbanne"
+        },
+        "prediction": {
+          "type": "PER",
+          "start": 0,
+          "end": 1,
+          "text": "Villeurbanne"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Little",
+          "has",
+          "opted",
+          "not",
+          "to",
+          "risk",
+          "aggravating",
+          "the",
+          "knee",
+          "injury",
+          "which",
+          "ruled",
+          "him",
+          "out",
+          "of",
+          "a",
+          "large",
+          "chunk",
+          "of",
+          "the",
+          "tour",
+          "and",
+          "is",
+          "replaced",
+          "by",
+          "fellow",
+          "Queenslander",
+          "Daniel",
+          "Herbert",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 26,
+          "end": 27,
+          "text": "Queenslander"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 26,
+          "end": 27,
+          "text": "Queenslander"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "UNCAPPED",
+          "PLAYERS",
+          "CALLED",
+          "TO",
+          "FACE",
+          "MACEDONIA",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 7,
+          "end": 8,
+          "text": "MACEDONIA"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 7,
+          "end": 8,
+          "text": "MACEDONIA"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "REUTER"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "REUTER"
+        },
+        "prediction": {
+          "type": "PER",
+          "start": 0,
+          "end": 1,
+          "text": "REUTER"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "LARA",
+          "ENDURES",
+          "ANOTHER",
+          "MISERABLE",
+          "DAY",
+          "."
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 2,
+          "end": 3,
+          "text": "LARA"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 2,
+          "end": 3,
+          "text": "LARA"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Score",
+          "on",
+          "the",
+          "first",
+          "day",
+          "of",
+          "the",
+          "four-day",
+          "Sheffield",
+          "Shield",
+          "match",
+          "between",
+          "Tasmania",
+          "and",
+          "Victoria",
+          "at",
+          "Bellerive",
+          "Oval",
+          "on",
+          "Friday",
+          ":"
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 14,
+          "end": 15,
+          "text": "Victoria"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 14,
+          "end": 15,
+          "text": "Victoria"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Tasmania",
+          "352",
+          "for",
+          "three",
+          "(",
+          "David",
+          "Boon",
+          "106",
+          "not",
+          "out",
+          ",",
+          "Shaun",
+          "Young",
+          "86",
+          "not",
+          "out",
+          ",",
+          "Michael",
+          "DiVenuto",
+          "119",
+          ")",
+          "v",
+          "Victoria",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 0,
+          "end": 1,
+          "text": "Tasmania"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "Tasmania"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "LARA",
+          "SUFFERS",
+          "MORE",
+          "AUSTRALIAN",
+          "TOUR",
+          "MISERY",
+          "."
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 2,
+          "end": 3,
+          "text": "LARA"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 3,
+          "text": "LARA"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Semifinals",
+          "(",
+          "on",
+          "Saturday",
+          ")",
+          ":",
+          "Fung",
+          "Permadi",
+          "(",
+          "Taiwan",
+          ")",
+          "v",
+          "Indra"
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 12,
+          "end": 13,
+          "text": "Indra"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 12,
+          "end": 13,
+          "text": "Indra"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "ARAB",
+          "CONTRACTORS",
+          "WIN",
+          "AFRICAN",
+          "CUP",
+          "WINNERS",
+          "'",
+          "CUP",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 2,
+          "end": 3,
+          "text": "ARAB"
+        },
+        "prediction": {
+          "type": "ORG",
+          "start": 2,
+          "end": 3,
+          "text": "ARAB"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Standings",
+          "of",
+          "National",
+          "Hockey"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 2,
+          "end": 4,
+          "text": "National Hockey"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 4,
+          "text": "National Hockey"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "TORONTO",
+          "AT",
+          "NY",
+          "RANGERS"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 2,
+          "end": 4,
+          "text": "NY RANGERS"
+        },
+        "prediction": {
+          "type": "LOC",
+          "start": 2,
+          "end": 4,
+          "text": "NY RANGERS"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "NHL",
+          "ICE",
+          "HOCKEY",
+          "-",
+          "THURSDAY",
+          "'S",
+          "RESULTS",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "NHL"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 1,
+          "text": "NHL"
+        }
+      },
+      {
+        "category": "type_confusion",
+        "tokens": [
+          "Results",
+          "of",
+          "National",
+          "Hockey"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 2,
+          "end": 4,
+          "text": "National Hockey"
+        },
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 4,
+          "text": "National Hockey"
+        }
+      }
+    ],
+    "missed": [
+      {
+        "category": "missed",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "JAPAN",
+          "GET",
+          "LUCKY",
+          "WIN",
+          ",",
+          "CHINA",
+          "IN",
+          "SURPRISE",
+          "DEFEAT",
+          "."
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 7,
+          "end": 8,
+          "text": "CHINA"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "RUGBY",
+          "UNION",
+          "-",
+          "CUTTITTA",
+          "BACK",
+          "FOR",
+          "ITALY",
+          "AFTER",
+          "A",
+          "YEAR",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 6,
+          "end": 7,
+          "text": "ITALY"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "RUGBY",
+          "UNION",
+          "-",
+          "LITTLE",
+          "TO",
+          "MISS",
+          "CAMPESE",
+          "FAREWELL",
+          "."
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 3,
+          "end": 4,
+          "text": "LITTLE"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "RUGBY",
+          "UNION",
+          "-",
+          "LITTLE",
+          "TO",
+          "MISS",
+          "CAMPESE",
+          "FAREWELL",
+          "."
+        ],
+        "gold": {
+          "type": "PER",
+          "start": 6,
+          "end": 7,
+          "text": "CAMPESE"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "AUSTRALIA",
+          "V",
+          "WEST",
+          "INDIES",
+          "WORLD",
+          "SERIES",
+          "SCOREBOARD",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 4,
+          "end": 6,
+          "text": "WEST INDIES"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "AUSTRALIA",
+          "V",
+          "WEST",
+          "INDIES",
+          "WORLD",
+          "SERIES",
+          "SCOREBOARD",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 6,
+          "end": 8,
+          "text": "WORLD SERIES"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "AUSTRALIA",
+          "BEAT",
+          "WEST",
+          "INDIES",
+          "BY",
+          "FIVE",
+          "WICKETS",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 4,
+          "end": 6,
+          "text": "WEST INDIES"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "WEST",
+          "INDIES",
+          "172",
+          "ALL",
+          "OUT",
+          "IN",
+          "49.2",
+          "OVERS",
+          "V",
+          "AUSTRALIA",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 2,
+          "end": 4,
+          "text": "WEST INDIES"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "SHEFFIELD",
+          "SHIELD",
+          "SCORE",
+          "."
+        ],
+        "gold": {
+          "type": "MISC",
+          "start": 2,
+          "end": 4,
+          "text": "SHEFFIELD SHIELD"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "WEST",
+          "INDIES",
+          "TO",
+          "BAT",
+          "AFTER",
+          "WINNING",
+          "THE",
+          "TOSS",
+          "."
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 2,
+          "end": 4,
+          "text": "WEST INDIES"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "NHL",
+          "ICE",
+          "HOCKEY",
+          "-",
+          "STANDINGS",
+          "AFTER",
+          "THURSDAY",
+          "'S",
+          "GAMES",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "NHL"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "League",
+          "teams",
+          "after",
+          "games",
+          "played",
+          "on",
+          "Thursday",
+          "(",
+          "tabulate",
+          "under"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "League"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "ATLANTIC",
+          "DIVISION"
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 0,
+          "end": 1,
+          "text": "ATLANTIC"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "PACIFIC",
+          "DIVISION"
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 0,
+          "end": 1,
+          "text": "PACIFIC"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "League",
+          "games",
+          "on",
+          "Thursday",
+          "(",
+          "home",
+          "team",
+          "in",
+          "CAPS",
+          ")",
+          ":"
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "League"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "NFL",
+          "AMERICAN",
+          "FOOTBALL-COLTS",
+          "CLOBBER",
+          "EAGLES",
+          "TO",
+          "STAY",
+          "IN",
+          "PLAYOFF",
+          "HUNT",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "NFL"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "NFL",
+          "AMERICAN",
+          "FOOTBALL-COLTS",
+          "CLOBBER",
+          "EAGLES",
+          "TO",
+          "STAY",
+          "IN",
+          "PLAYOFF",
+          "HUNT",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 4,
+          "end": 5,
+          "text": "EAGLES"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "ATLANTIC",
+          "DIVISION"
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 0,
+          "end": 1,
+          "text": "ATLANTIC"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "PACIFIC",
+          "DIVISION"
+        ],
+        "gold": {
+          "type": "LOC",
+          "start": 0,
+          "end": 1,
+          "text": "PACIFIC"
+        },
+        "prediction": null
+      },
+      {
+        "category": "missed",
+        "tokens": [
+          "NFL",
+          "AMERICAN",
+          "FOOTBALL-STANDINGS",
+          "AFTER",
+          "THURSDAY",
+          "'S",
+          "GAME",
+          "."
+        ],
+        "gold": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "NFL"
+        },
+        "prediction": null
+      }
+    ],
+    "spurious": [
+      {
+        "category": "spurious",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "JAPAN",
+          "GET",
+          "LUCKY",
+          "WIN",
+          ",",
+          "CHINA",
+          "IN",
+          "SURPRISE",
+          "DEFEAT",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "PER",
+          "start": 4,
+          "end": 5,
+          "text": "LUCKY"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "Japan",
+          "began",
+          "the",
+          "defence",
+          "of",
+          "their",
+          "Asian",
+          "Cup",
+          "title",
+          "with",
+          "a",
+          "lucky",
+          "2-1",
+          "win",
+          "against",
+          "Syria",
+          "in",
+          "a",
+          "Group",
+          "C",
+          "championship",
+          "match",
+          "on",
+          "Friday",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 19,
+          "end": 20,
+          "text": "C"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "LATE",
+          "GOALS",
+          "GIVE",
+          "JAPAN",
+          "WIN",
+          "OVER",
+          "SYRIA",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 4,
+          "text": "LATE GOALS"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "ENGLISH",
+          "F.A.",
+          "CUP",
+          "SECOND",
+          "ROUND",
+          "RESULT",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 2,
+          "end": 3,
+          "text": "ENGLISH"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "Result",
+          "of",
+          "an",
+          "English",
+          "F.A.",
+          "Challenge"
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 3,
+          "end": 4,
+          "text": "English"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "GOLF",
+          "-",
+          "ZIMBABWE",
+          "OPEN",
+          "SECOND",
+          "ROUND",
+          "SCORES",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "LOC",
+          "start": 0,
+          "end": 1,
+          "text": "GOLF"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "UNCAPPED",
+          "PLAYERS",
+          "CALLED",
+          "TO",
+          "FACE",
+          "MACEDONIA",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "ORG",
+          "start": 2,
+          "end": 3,
+          "text": "UNCAPPED"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "League",
+          "title-holders",
+          "Steaua",
+          "Bucharest",
+          ",",
+          "who",
+          "finished",
+          "bottom",
+          "of",
+          "their",
+          "Champions",
+          "'",
+          "League",
+          "group",
+          "in",
+          "the",
+          "European",
+          "Cup",
+          ",",
+          "have",
+          "only",
+          "two",
+          "players",
+          "in",
+          "the",
+          "squad",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 1,
+          "text": "League"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "AUSTRALIA",
+          "BEAT",
+          "WEST",
+          "INDIES",
+          "BY",
+          "FIVE",
+          "WICKETS",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 5,
+          "end": 6,
+          "text": "INDIES"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "SHEFFIELD",
+          "SHIELD",
+          "SCORE",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "PER",
+          "start": 2,
+          "end": 3,
+          "text": "SHEFFIELD"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "CRICKET",
+          "-",
+          "LARA",
+          "SUFFERS",
+          "MORE",
+          "AUSTRALIAN",
+          "TOUR",
+          "MISERY",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 5,
+          "end": 8,
+          "text": "AUSTRALIAN TOUR MISERY"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "Lara",
+          "has",
+          "yet",
+          "to",
+          "score",
+          "a",
+          "century",
+          "since",
+          "West",
+          "Indies",
+          "arrived",
+          "in",
+          "Australia",
+          "five",
+          "weeks",
+          "ago",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "ORG",
+          "start": 9,
+          "end": 10,
+          "text": "Indies"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "SOCCER",
+          "-",
+          "ARAB",
+          "CONTRACTORS",
+          "WIN",
+          "AFRICAN",
+          "CUP",
+          "WINNERS",
+          "'",
+          "CUP",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 8,
+          "end": 10,
+          "text": "' CUP"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "Contractors",
+          "won",
+          "4-0",
+          "on",
+          "aggregate",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "ORG",
+          "start": 0,
+          "end": 1,
+          "text": "Contractors"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "NHL",
+          "ICE",
+          "HOCKEY",
+          "-",
+          "STANDINGS",
+          "AFTER",
+          "THURSDAY",
+          "'S",
+          "GAMES",
+          "."
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 2,
+          "text": "NHL ICE"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "EASTERN",
+          "CONFERENCE"
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 2,
+          "text": "EASTERN CONFERENCE"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "NORTHEAST",
+          "DIVISION"
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 2,
+          "text": "NORTHEAST DIVISION"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "ATLANTIC",
+          "DIVISION"
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 2,
+          "text": "ATLANTIC DIVISION"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "WESTERN",
+          "CONFERENCE"
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 1,
+          "text": "WESTERN"
+        }
+      },
+      {
+        "category": "spurious",
+        "tokens": [
+          "PACIFIC",
+          "DIVISION"
+        ],
+        "gold": null,
+        "prediction": {
+          "type": "MISC",
+          "start": 0,
+          "end": 2,
+          "text": "PACIFIC DIVISION"
+        }
+      }
+    ]
+  }
+}
