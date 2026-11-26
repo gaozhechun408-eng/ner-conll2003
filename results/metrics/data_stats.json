@@ -1,0 +1,94 @@
+{
+  "dataset": "eriktks/conll2003",
+  "labels": [
+    "O",
+    "B-PER",
+    "I-PER",
+    "B-ORG",
+    "I-ORG",
+    "B-LOC",
+    "I-LOC",
+    "B-MISC",
+    "I-MISC"
+  ],
+  "splits": {
+    "train": {
+      "sentences": 14041,
+      "tokens": 203621,
+      "min_length": 1,
+      "mean_length": 14.5019,
+      "max_length": 113,
+      "over_128": 0,
+      "entities": 23499,
+      "entity_counts": {
+        "PER": 6600,
+        "ORG": 6321,
+        "LOC": 7140,
+        "MISC": 3438
+      },
+      "tag_counts": {
+        "O": 169578,
+        "B-PER": 6600,
+        "I-PER": 4528,
+        "B-ORG": 6321,
+        "I-ORG": 3704,
+        "B-LOC": 7140,
+        "I-LOC": 1157,
+        "B-MISC": 3438,
+        "I-MISC": 1155
+      }
+    },
+    "validation": {
+      "sentences": 3250,
+      "tokens": 51362,
+      "min_length": 1,
+      "mean_length": 15.8037,
+      "max_length": 109,
+      "over_128": 0,
+      "entities": 5942,
+      "entity_counts": {
+        "PER": 1842,
+        "ORG": 1341,
+        "LOC": 1837,
+        "MISC": 922
+      },
+      "tag_counts": {
+        "O": 42759,
+        "B-PER": 1842,
+        "I-PER": 1307,
+        "B-ORG": 1341,
+        "I-ORG": 751,
+        "B-LOC": 1837,
+        "I-LOC": 257,
+        "B-MISC": 922,
+        "I-MISC": 346
+      }
+    },
+    "test": {
+      "sentences": 3453,
+      "tokens": 46435,
+      "min_length": 1,
+      "mean_length": 13.4477,
+      "max_length": 124,
+      "over_128": 0,
+      "entities": 5648,
+      "entity_counts": {
+        "PER": 1617,
+        "ORG": 1661,
+        "LOC": 1668,
+        "MISC": 702
+      },
+      "tag_counts": {
+        "O": 38323,
+        "B-PER": 1617,
+        "I-PER": 1156,
+        "B-ORG": 1661,
+        "I-ORG": 835,
+        "B-LOC": 1668,
+        "I-LOC": 257,
+        "B-MISC": 702,
+        "I-MISC": 216
+      }
+    }
+  }
+}
