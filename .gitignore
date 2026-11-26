@@ -41,3 +41,7 @@ huggingface/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Full prediction dumps
+results/predictions/*
+!results/predictions/.gitkeep

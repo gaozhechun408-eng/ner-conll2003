@@ -1,0 +1,164 @@
+{
+  "run_name": "bilstm_crf_seed42",
+  "model": "bilstm_crf",
+  "seed": 42,
+  "device": "cuda",
+  "vocab_size": 23625,
+  "best_epoch": 8,
+  "best_val_f1": 0.8676616915422884,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.0769536728855895,
+      "val_f1": 0.7708235294117647,
+      "seconds": 36.19549499999266
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.4927896234980846,
+      "val_f1": 0.8252185918085596,
+      "seconds": 36.26389920001384
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9201159334091046,
+      "val_f1": 0.8469108802624385,
+      "seconds": 36.09683850000147
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6266497617925592,
+      "val_f1": 0.8598876200833786,
+      "seconds": 35.92040579998866
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4563350895356439,
+      "val_f1": 0.8588310153622398,
+      "seconds": 36.07785539992619
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.32617482495234906,
+      "val_f1": 0.8597676303701702,
+      "seconds": 35.47474019997753
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.2533314038845695,
+      "val_f1": 0.8619095112884214,
+      "seconds": 35.91528219997417
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.19554256424376806,
+      "val_f1": 0.8676616915422884,
+      "seconds": 35.802147799986415
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1593431089595825,
+      "val_f1": 0.8640259857439321,
+      "seconds": 36.18086920003407
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.13276934671528054,
+      "val_f1": 0.8675268035616935,
+      "seconds": 35.87184659997001
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1015738701558879,
+      "val_f1": 0.8643453028654335,
+      "seconds": 35.93008279998321
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.09138112631525276,
+      "val_f1": 0.8602874295070039,
+      "seconds": 36.19156269996893
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.07634635683055974,
+      "val_f1": 0.86236539679667,
+      "seconds": 36.35851279995404
+    }
+  ],
+  "test_metrics": {
+    "micro": {
+      "precision": 0.8806167400881058,
+      "recall": 0.7078611898016998,
+      "f1": 0.7848449155869651,
+      "correct": 3998.0,
+      "predicted": 4540.0,
+      "support": 5648.0
+    },
+    "per_type": {
+      "PER": {
+        "precision": 0.8960674157303371,
+        "recall": 0.5918367346938775,
+        "f1": 0.7128491620111732,
+        "correct": 957.0,
+        "predicted": 1068.0,
+        "support": 1617.0
+      },
+      "ORG": {
+        "precision": 0.8800599700149925,
+        "recall": 0.7068031306441902,
+        "f1": 0.7839732888146911,
+        "correct": 1174.0,
+        "predicted": 1334.0,
+        "support": 1661.0
+      },
+      "LOC": {
+        "precision": 0.8986842105263158,
+        "recall": 0.8189448441247003,
+        "f1": 0.8569636135508155,
+        "correct": 1366.0,
+        "predicted": 1520.0,
+        "support": 1668.0
+      },
+      "MISC": {
+        "precision": 0.8106796116504854,
+        "recall": 0.7136752136752137,
+        "f1": 0.7590909090909091,
+        "correct": 501.0,
+        "predicted": 618.0,
+        "support": 702.0
+      }
+    },
+    "token_accuracy": 0.9491331969419619,
+    "num_sentences": 3453
+  },
+  "config": {
+    "seed": 42,
+    "data": {
+      "cache_dir": ".cache/huggingface",
+      "max_length": 128
+    },
+    "model": {
+      "embedding_dim": 100,
+      "hidden_dim": 256,
+      "num_layers": 1,
+      "dropout": 0.3,
+      "pretrained_embeddings": "artifacts/embeddings/glove_wiki_100.pt",
+      "freeze_embeddings": false
+    },
+    "training": {
+      "batch_size": 32,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "max_epochs": 30,
+      "patience": 5,
+      "grad_clip": 5.0,
+      "num_workers": 0
+    },
+    "paths": {
+      "checkpoint_dir": "artifacts/bilstm_crf",
+      "metrics_dir": "results/metrics",
+      "predictions_dir": "results/predictions"
+    }
+  }
+}
