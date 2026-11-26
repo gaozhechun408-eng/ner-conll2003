@@ -1,4 +1,4 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -27,7 +27,7 @@ checkpoints/
 runs/
 wandb/
 lightning_logs/
-models/
+/models/
 
 # Caches
 .cache/
