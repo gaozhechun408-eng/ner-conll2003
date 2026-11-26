@@ -45,3 +45,8 @@ Thumbs.db
 # Full prediction dumps
 results/predictions/*
 !results/predictions/.gitkeep
+
+# Python packaging
+*.egg-info/
+build/
+dist/
