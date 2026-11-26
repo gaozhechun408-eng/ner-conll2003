@@ -1,4 +1,4 @@
-﻿name: ner-conll03
+name: ner-conll03
 channels:
   - conda-forge
 dependencies:
@@ -6,17 +6,18 @@ dependencies:
   - pip
   - pip:
       - --extra-index-url https://download.pytorch.org/whl/cu124
-      - torch==2.5.1+cu124
+      - torch==2.6.0+cu124
       - numpy==1.26.4
       - pandas==2.3.3
       - scikit-learn==1.9.1
       - transformers==4.57.6
       - datasets==3.6.0
-      - accelerate==0.34.2
+      - accelerate==1.16.0
       - sympy==1.13.1
       - seqeval==1.2.2
       - pytorch-crf==0.7.2
       - PyYAML==6.0.4
+      - gensim==4.3.3
       - pytest==8.4.2
       - ruff==0.17.6
       - tqdm>=4.66,<5
