@@ -9,6 +9,8 @@ model:
   hidden_dim: 256
   num_layers: 1
   dropout: 0.3
+  pretrained_embeddings: artifacts/embeddings/glove_wiki_100.pt
+  freeze_embeddings: false
 
 training:
   batch_size: 32

@@ -120,6 +120,7 @@ def main() -> None:
     path_config = config["paths"]
 
     dataset = load_conll2003(cache_dir=data_config.get("cache_dir"))
+    vocabulary = Vocabulary.build(dataset["train"]["tokens"])
     if args.debug:
         dataset["train"] = dataset["train"].select(range(min(256, len(dataset["train"]))))
         dataset["validation"] = dataset["validation"].select(range(min(128, len(dataset["validation"]))))
@@ -129,7 +130,14 @@ def main() -> None:
         model_config["hidden_dim"] = 32
         train_config["batch_size"] = 8
 
-    vocabulary = Vocabulary.build(dataset["train"]["tokens"])
+    pretrained_embeddings = None
+    embeddings_path = model_config.get("pretrained_embeddings")
+    if embeddings_path:
+        payload = torch.load(Path(embeddings_path), map_location="cpu", weights_only=False)
+        if payload["vocabulary"] != vocabulary.to_dict():
+            raise ValueError("Embedding vocabulary does not match training vocabulary.")
+        pretrained_embeddings = payload["vectors"]
+        model_config["embedding_dim"] = int(payload["vectors"].shape[1])
     train_dataset = NERDataset(dataset["train"], vocabulary, max_length=data_config.get("max_length"))
     validation_dataset = NERDataset(dataset["validation"], vocabulary, max_length=data_config.get("max_length"))
     test_dataset = NERDataset(dataset["test"], vocabulary, max_length=data_config.get("max_length"))
@@ -149,6 +157,8 @@ def main() -> None:
         hidden_dim=int(model_config["hidden_dim"]),
         num_layers=int(model_config["num_layers"]),
         dropout=float(model_config["dropout"]),
+        pretrained_embeddings=pretrained_embeddings,
+        freeze_embeddings=bool(model_config.get("freeze_embeddings", False)),
     ).to(device)
     optimizer = AdamW(
         model.parameters(),
@@ -236,3 +246,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
+
