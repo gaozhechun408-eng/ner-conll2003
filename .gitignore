@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments and secrets
+.conda/
+venv/
+.env
+.env.*
+
+# Data
+data/raw/*
+data/processed/*
+data/splits/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/splits/.gitkeep
+
+# Models and artifacts
+artifacts/*
+!artifacts/.gitkeep
+checkpoints/
+runs/
+wandb/
+lightning_logs/
+models/
+
+# Caches
+.cache/
+huggingface/
+
+# Logs
+*.log
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
