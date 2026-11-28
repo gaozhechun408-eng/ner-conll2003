@@ -16,10 +16,18 @@ def tokenize_text(text: str) -> list[str]:
     return re.findall(r"\w+(?:[-']\w+)*|[^\w\s]", text, flags=re.UNICODE)
 
 
-def predict_word_tags(model: Any, tokenizer: Any, words: list[str], device: torch.device, max_length: int = 512) -> list[int]:
-    encoded = tokenizer(words, is_split_into_words=True, truncation=True, max_length=max_length, return_tensors="pt")
+def predict_word_tags(
+    model: Any, tokenizer: Any, words: list[str], device: torch.device, max_length: int = 512
+) -> list[int]:
+    encoded = tokenizer(
+        words, is_split_into_words=True, truncation=True, max_length=max_length, return_tensors="pt"
+    )
     word_ids = encoded.word_ids()
-    model_inputs = {key: value.to(device) for key, value in encoded.items() if key in {"input_ids", "attention_mask", "token_type_ids"}}
+    model_inputs = {
+        key: value.to(device)
+        for key, value in encoded.items()
+        if key in {"input_ids", "attention_mask", "token_type_ids"}
+    }
     outputs = model(**model_inputs)
     token_predictions = outputs.logits.argmax(dim=-1)[0].tolist()
     labels = restore_word_labels(word_ids, token_predictions, num_words=len(words))
@@ -53,7 +61,11 @@ def load_model_and_tokenizer(model_dir: Path, device: torch.device):
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Extract named entities from text.")
-    parser.add_argument("--model-dir", type=Path, default=Path("artifacts/transformers/roberta_base_seed42/final_model"))
+    parser.add_argument(
+        "--model-dir",
+        type=Path,
+        default=Path("artifacts/transformers/roberta_base_seed42/final_model"),
+    )
     parser.add_argument("--text", type=str, default=None)
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     return parser.parse_args()

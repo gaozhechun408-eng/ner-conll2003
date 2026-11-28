@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 
 from ner.labels import LABEL_NAMES, LABEL_TO_ID, bio_to_spans, entity_text
 

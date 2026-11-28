@@ -15,7 +15,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build a task vocabulary embedding matrix.")
     parser.add_argument("--model-name", default="glove-wiki-gigaword-100")
     parser.add_argument("--cache-dir", default=".cache/huggingface")
-    parser.add_argument("--output", type=Path, default=Path("artifacts/embeddings/glove_wiki_100.pt"))
+    parser.add_argument(
+        "--output", type=Path, default=Path("artifacts/embeddings/glove_wiki_100.pt")
+    )
     return parser.parse_args()
 
 
@@ -80,4 +82,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

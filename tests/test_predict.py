@@ -7,7 +7,10 @@ from ner.predict import extract_entities, predict_word_tags
 
 class FakeEncoding(dict):
     def __init__(self, word_ids):
-        super().__init__(input_ids=torch.tensor([[1, 2, 3, 4, 5, 6, 7]]), attention_mask=torch.ones((1, 7), dtype=torch.long))
+        super().__init__(
+            input_ids=torch.tensor([[1, 2, 3, 4, 5, 6, 7]]),
+            attention_mask=torch.ones((1, 7), dtype=torch.long),
+        )
         self._word_ids = word_ids
 
     def word_ids(self):
@@ -29,10 +32,14 @@ class FakeModel:
 
 
 def test_predict_word_tags_restores_word_level_labels():
-    tags = predict_word_tags(FakeModel(), FakeTokenizer(), ["City", "University", "of", "Hong"], torch.device("cpu"))
+    tags = predict_word_tags(
+        FakeModel(), FakeTokenizer(), ["City", "University", "of", "Hong"], torch.device("cpu")
+    )
     assert tags == [3, 4, 0, 6]
 
 
 def test_extract_entities():
     entities = extract_entities(["City", "University", "of", "Hong", "Kong"], [3, 4, 4, 4, 4])
-    assert entities == [{"type": "ORG", "start": 0, "end": 5, "text": "City University of Hong Kong"}]
+    assert entities == [
+        {"type": "ORG", "start": 0, "end": 5, "text": "City University of Hong Kong"}
+    ]

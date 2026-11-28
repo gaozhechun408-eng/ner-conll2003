@@ -28,10 +28,14 @@ def evaluate_entities(
     if len(gold_sequences) != len(pred_sequences):
         raise ValueError("Gold and prediction sequence counts must match.")
 
-    counts = {entity_type: {"correct": 0, "predicted": 0, "support": 0} for entity_type in ENTITY_TYPES}
+    counts = {
+        entity_type: {"correct": 0, "predicted": 0, "support": 0} for entity_type in ENTITY_TYPES
+    }
     overall = {"correct": 0, "predicted": 0, "support": 0}
 
-    for sentence_idx, (gold_tags, pred_tags) in enumerate(zip(gold_sequences, pred_sequences, strict=True)):
+    for sentence_idx, (gold_tags, pred_tags) in enumerate(
+        zip(gold_sequences, pred_sequences, strict=True)
+    ):
         gold_spans = {
             (sentence_idx, entity_type, start, end)
             for entity_type, start, end in bio_to_spans(gold_tags)
@@ -98,7 +102,9 @@ def seqeval_scores(
     gold_labels = [[normalize_tag(tag) for tag in tags] for tags in gold_sequences]
     pred_labels = [[normalize_tag(tag) for tag in tags] for tags in pred_sequences]
     return {
-        "precision": float(precision_score(gold_labels, pred_labels, average="micro", zero_division=0)),
+        "precision": float(
+            precision_score(gold_labels, pred_labels, average="micro", zero_division=0)
+        ),
         "recall": float(recall_score(gold_labels, pred_labels, average="micro", zero_division=0)),
         "f1": float(f1_score(gold_labels, pred_labels, average="micro", zero_division=0)),
     }

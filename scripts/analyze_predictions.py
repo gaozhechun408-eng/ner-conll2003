@@ -30,10 +30,12 @@ def load_transformer_predictions(path: Path, cache_dir: str):
     if len(tokens_sequences) != len(gold_sequences):
         raise ValueError("Prediction count does not match the test split.")
 
-    for index, (tokens, gold, pred) in enumerate(zip(tokens_sequences, gold_sequences, pred_sequences, strict=True)):
+    for index, (tokens, gold, pred) in enumerate(
+        zip(tokens_sequences, gold_sequences, pred_sequences, strict=True)
+    ):
         if len(gold) > len(tokens) or len(pred) != len(gold):
             raise ValueError(f"Prediction is longer than tokens at test sentence {index}.")
-        tokens_sequences[index] = tokens[:len(gold)]
+        tokens_sequences[index] = tokens[: len(gold)]
 
     return tokens_sequences, gold_sequences, pred_sequences
 
@@ -76,5 +78,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-

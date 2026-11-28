@@ -48,32 +48,66 @@ def categorize_sentence(
     samples: list[dict[str, Any]] = []
 
     for gold in sorted(unmatched_gold):
-        candidates = [pred for pred in unmatched_pred if pred[1] == gold[1] and pred[2] == gold[2] and pred[0] != gold[0]]
+        candidates = [
+            pred
+            for pred in unmatched_pred
+            if pred[1] == gold[1] and pred[2] == gold[2] and pred[0] != gold[0]
+        ]
         if not candidates:
             continue
         pred = min(candidates, key=lambda item: item[0])
         unmatched_gold.remove(gold)
         unmatched_pred.remove(pred)
         counts["type_confusion"] += 1
-        samples.append({"category": "type_confusion", "tokens": list(tokens), "gold": entity_record(tokens, gold), "prediction": entity_record(tokens, pred)})
+        samples.append(
+            {
+                "category": "type_confusion",
+                "tokens": list(tokens),
+                "gold": entity_record(tokens, gold),
+                "prediction": entity_record(tokens, pred),
+            }
+        )
 
     for gold in sorted(unmatched_gold):
-        candidates = [pred for pred in unmatched_pred if pred[0] == gold[0] and spans_overlap(gold, pred)]
+        candidates = [
+            pred for pred in unmatched_pred if pred[0] == gold[0] and spans_overlap(gold, pred)
+        ]
         if not candidates:
             continue
         pred = max(candidates, key=lambda item: overlap_size(gold, item))
         unmatched_gold.remove(gold)
         unmatched_pred.remove(pred)
         counts["boundary"] += 1
-        samples.append({"category": "boundary", "tokens": list(tokens), "gold": entity_record(tokens, gold), "prediction": entity_record(tokens, pred)})
+        samples.append(
+            {
+                "category": "boundary",
+                "tokens": list(tokens),
+                "gold": entity_record(tokens, gold),
+                "prediction": entity_record(tokens, pred),
+            }
+        )
 
     for gold in sorted(unmatched_gold):
         counts["missed"] += 1
-        samples.append({"category": "missed", "tokens": list(tokens), "gold": entity_record(tokens, gold), "prediction": None})
+        samples.append(
+            {
+                "category": "missed",
+                "tokens": list(tokens),
+                "gold": entity_record(tokens, gold),
+                "prediction": None,
+            }
+        )
 
     for pred in sorted(unmatched_pred):
         counts["spurious"] += 1
-        samples.append({"category": "spurious", "tokens": list(tokens), "gold": None, "prediction": entity_record(tokens, pred)})
+        samples.append(
+            {
+                "category": "spurious",
+                "tokens": list(tokens),
+                "gold": None,
+                "prediction": entity_record(tokens, pred),
+            }
+        )
 
     return counts, samples
 
@@ -89,9 +123,13 @@ def analyze_predictions(
 
     metrics = evaluate_entities(gold_sequences, pred_sequences)
     error_counts: Counter[str] = Counter()
-    samples_by_category: dict[str, list[dict[str, Any]]] = {category: [] for category in ERROR_CATEGORIES}
+    samples_by_category: dict[str, list[dict[str, Any]]] = {
+        category: [] for category in ERROR_CATEGORIES
+    }
 
-    for tokens, gold_tags, pred_tags in zip(tokens_sequences, gold_sequences, pred_sequences, strict=True):
+    for tokens, gold_tags, pred_tags in zip(
+        tokens_sequences, gold_sequences, pred_sequences, strict=True
+    ):
         counts, samples = categorize_sentence(tokens, gold_tags, pred_tags)
         error_counts.update(counts)
         for sample in samples:

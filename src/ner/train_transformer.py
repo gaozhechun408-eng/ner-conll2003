@@ -40,7 +40,9 @@ def load_config(path: Path) -> dict[str, Any]:
 
 def tokenize_split(dataset: Any, tokenizer: Any, max_length: int) -> Any:
     return dataset.map(
-        lambda examples: tokenize_and_align_labels(examples, tokenizer=tokenizer, max_length=max_length),
+        lambda examples: tokenize_and_align_labels(
+            examples, tokenizer=tokenizer, max_length=max_length
+        ),
         batched=True,
         remove_columns=dataset.column_names,
     )
@@ -59,16 +61,19 @@ def main() -> None:
     model_name = model_config["name"]
     if args.debug:
         dataset["train"] = dataset["train"].select(range(min(256, len(dataset["train"]))))
-        dataset["validation"] = dataset["validation"].select(range(min(128, len(dataset["validation"]))))
+        dataset["validation"] = dataset["validation"].select(
+            range(min(128, len(dataset["validation"])))
+        )
         dataset["test"] = dataset["test"].select(range(min(128, len(dataset["test"]))))
         model_name = model_config["debug_name"]
         training_config["num_train_epochs"] = 1
 
     tokenizer = load_tokenizer(model_name)
     tokenized_train = tokenize_split(dataset["train"], tokenizer, int(data_config["max_length"]))
-    tokenized_validation = tokenize_split(dataset["validation"], tokenizer, int(data_config["max_length"]))
+    tokenized_validation = tokenize_split(
+        dataset["validation"], tokenizer, int(data_config["max_length"])
+    )
     tokenized_test = tokenize_split(dataset["test"], tokenizer, int(data_config["max_length"]))
-
 
     id2label = {idx: label for idx, label in ID_TO_LABEL.items()}
     model = AutoModelForTokenClassification.from_pretrained(
@@ -125,9 +130,12 @@ def main() -> None:
         eval_dataset=tokenized_validation,
         data_collator=data_collator,
         compute_metrics=compute_transformer_metrics,
-        callbacks=[EarlyStoppingCallback(early_stopping_patience=int(training_config["early_stopping_patience"]))],
+        callbacks=[
+            EarlyStoppingCallback(
+                early_stopping_patience=int(training_config["early_stopping_patience"])
+            )
+        ],
     )
-
 
     trainer.train()
     test_metrics = trainer.evaluate(tokenized_test, metric_key_prefix="test")

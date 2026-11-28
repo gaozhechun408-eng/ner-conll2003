@@ -90,7 +90,9 @@ def evaluate(
             predictions = model.decode(input_ids, attention_mask)
             gold_tags = batch["tags"].tolist()
 
-            for idx, (tokens, sentence_predictions) in enumerate(zip(batch["tokens"], predictions, strict=True)):
+            for idx, (tokens, sentence_predictions) in enumerate(
+                zip(batch["tokens"], predictions, strict=True)
+            ):
                 length = int(attention_mask[idx].sum().item())
                 gold = gold_tags[idx][:length]
                 predicted = sentence_predictions[:length]
@@ -123,7 +125,9 @@ def main() -> None:
     vocabulary = Vocabulary.build(dataset["train"]["tokens"])
     if args.debug:
         dataset["train"] = dataset["train"].select(range(min(256, len(dataset["train"]))))
-        dataset["validation"] = dataset["validation"].select(range(min(128, len(dataset["validation"]))))
+        dataset["validation"] = dataset["validation"].select(
+            range(min(128, len(dataset["validation"])))
+        )
         dataset["test"] = dataset["test"].select(range(min(128, len(dataset["test"]))))
         train_config["max_epochs"] = 1
         model_config["embedding_dim"] = 50
@@ -138,17 +142,42 @@ def main() -> None:
             raise ValueError("Embedding vocabulary does not match training vocabulary.")
         pretrained_embeddings = payload["vectors"]
         model_config["embedding_dim"] = int(payload["vectors"].shape[1])
-    train_dataset = NERDataset(dataset["train"], vocabulary, max_length=data_config.get("max_length"))
-    validation_dataset = NERDataset(dataset["validation"], vocabulary, max_length=data_config.get("max_length"))
+    train_dataset = NERDataset(
+        dataset["train"], vocabulary, max_length=data_config.get("max_length")
+    )
+    validation_dataset = NERDataset(
+        dataset["validation"], vocabulary, max_length=data_config.get("max_length")
+    )
     test_dataset = NERDataset(dataset["test"], vocabulary, max_length=data_config.get("max_length"))
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     generator = torch.Generator().manual_seed(seed)
     num_workers = int(train_config.get("num_workers", 0))
-    train_loader = DataLoader(train_dataset, batch_size=int(train_config["batch_size"]), shuffle=True, generator=generator, collate_fn=collate_batch, num_workers=num_workers, pin_memory=device.type == "cuda")
-    validation_loader = DataLoader(validation_dataset, batch_size=int(train_config["batch_size"]), shuffle=False, collate_fn=collate_batch, num_workers=num_workers, pin_memory=device.type == "cuda")
-    test_loader = DataLoader(test_dataset, batch_size=int(train_config["batch_size"]), shuffle=False, collate_fn=collate_batch, num_workers=num_workers, pin_memory=device.type == "cuda")
-
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=int(train_config["batch_size"]),
+        shuffle=True,
+        generator=generator,
+        collate_fn=collate_batch,
+        num_workers=num_workers,
+        pin_memory=device.type == "cuda",
+    )
+    validation_loader = DataLoader(
+        validation_dataset,
+        batch_size=int(train_config["batch_size"]),
+        shuffle=False,
+        collate_fn=collate_batch,
+        num_workers=num_workers,
+        pin_memory=device.type == "cuda",
+    )
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=int(train_config["batch_size"]),
+        shuffle=False,
+        collate_fn=collate_batch,
+        num_workers=num_workers,
+        pin_memory=device.type == "cuda",
+    )
 
     model = BiLSTMCRF(
         vocab_size=len(vocabulary),
@@ -190,11 +219,15 @@ def main() -> None:
 
     for epoch in range(1, int(train_config["max_epochs"]) + 1):
         start_time = time.perf_counter()
-        train_loss = train_one_epoch(model, train_loader, optimizer, device, float(train_config["grad_clip"]))
+        train_loss = train_one_epoch(
+            model, train_loader, optimizer, device, float(train_config["grad_clip"])
+        )
         validation_metrics, _ = evaluate(model, validation_loader, device)
         elapsed = time.perf_counter() - start_time
         val_f1 = float(validation_metrics["micro"]["f1"])
-        history.append({"epoch": epoch, "train_loss": train_loss, "val_f1": val_f1, "seconds": elapsed})
+        history.append(
+            {"epoch": epoch, "train_loss": train_loss, "val_f1": val_f1, "seconds": elapsed}
+        )
         print(f"epoch={epoch} loss={train_loss:.4f} val_f1={val_f1:.4f} seconds={elapsed:.1f}")
 
         if val_f1 > best_val_f1:
@@ -203,7 +236,9 @@ def main() -> None:
             epochs_without_improvement = 0
             torch.save(
                 {
-                    "model_state_dict": {key: value.detach().cpu() for key, value in model.state_dict().items()},
+                    "model_state_dict": {
+                        key: value.detach().cpu() for key, value in model.state_dict().items()
+                    },
                     "vocabulary": vocabulary.to_dict(),
                     "config": config,
                     "seed": seed,
@@ -246,7 +281,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-
-
-
