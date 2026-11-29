@@ -1,0 +1,129 @@
+{
+  "token_oov_definition": "Case-sensitive tokens absent from the training token vocabulary.",
+  "unseen_entity_definition": "Gold entity surfaces absent from the casefolded training set.",
+  "train_vocabulary_size": 23623,
+  "splits": {
+    "train": {
+      "sentences": 14041,
+      "tokens": 203621,
+      "sentence_length_median": 10.0,
+      "sentence_length_p95": 37.0,
+      "sentence_length_max": 113,
+      "outside_token_count": 169578,
+      "outside_token_rate": 0.832811939829389,
+      "token_oov_count": 0,
+      "token_oov_rate": 0.0,
+      "entity_count": 23499,
+      "entity_counts": {
+        "PER": 6600,
+        "ORG": 6321,
+        "LOC": 7140,
+        "MISC": 3438
+      },
+      "entity_length_counts": {
+        "1": 14831,
+        "2": 7384,
+        "3": 904,
+        "4": 250,
+        "5": 82,
+        "6": 25,
+        "7": 18,
+        "8": 2,
+        "10": 3
+      },
+      "unseen_entity_counts": {
+        "PER": 0,
+        "ORG": 0,
+        "LOC": 0,
+        "MISC": 0
+      },
+      "unseen_entity_rate": 0.0,
+      "unseen_entity_rate_by_type": {
+        "PER": 0.0,
+        "ORG": 0.0,
+        "LOC": 0.0,
+        "MISC": 0.0
+      }
+    },
+    "validation": {
+      "sentences": 3250,
+      "tokens": 51362,
+      "sentence_length_median": 11.0,
+      "sentence_length_p95": 39.0,
+      "sentence_length_max": 109,
+      "outside_token_count": 42759,
+      "outside_token_rate": 0.8325026284023208,
+      "token_oov_count": 4293,
+      "token_oov_rate": 0.08358319380086446,
+      "entity_count": 5942,
+      "entity_counts": {
+        "PER": 1842,
+        "ORG": 1341,
+        "LOC": 1837,
+        "MISC": 922
+      },
+      "entity_length_counts": {
+        "1": 3767,
+        "2": 1857,
+        "3": 205,
+        "4": 83,
+        "5": 19,
+        "6": 3,
+        "7": 6,
+        "10": 2
+      },
+      "unseen_entity_counts": {
+        "PER": 1048,
+        "ORG": 405,
+        "LOC": 178,
+        "MISC": 184
+      },
+      "unseen_entity_rate": 0.3054527095254123,
+      "unseen_entity_rate_by_type": {
+        "PER": 0.5689467969598263,
+        "ORG": 0.30201342281879195,
+        "LOC": 0.09689711486118671,
+        "MISC": 0.19956616052060738
+      }
+    },
+    "test": {
+      "sentences": 3453,
+      "tokens": 46435,
+      "sentence_length_median": 9.0,
+      "sentence_length_p95": 37.0,
+      "sentence_length_max": 124,
+      "outside_token_count": 38323,
+      "outside_token_rate": 0.8253041886508022,
+      "token_oov_count": 5656,
+      "token_oov_rate": 0.1218046731990955,
+      "entity_count": 5648,
+      "entity_counts": {
+        "PER": 1617,
+        "ORG": 1661,
+        "LOC": 1668,
+        "MISC": 702
+      },
+      "entity_length_counts": {
+        "1": 3574,
+        "2": 1776,
+        "3": 236,
+        "4": 37,
+        "5": 20,
+        "6": 5
+      },
+      "unseen_entity_counts": {
+        "PER": 1370,
+        "ORG": 656,
+        "LOC": 254,
+        "MISC": 220
+      },
+      "unseen_entity_rate": 0.4426345609065156,
+      "unseen_entity_rate_by_type": {
+        "PER": 0.847247990105133,
+        "ORG": 0.39494280553883204,
+        "LOC": 0.15227817745803357,
+        "MISC": 0.31339031339031337
+      }
+    }
+  }
+}

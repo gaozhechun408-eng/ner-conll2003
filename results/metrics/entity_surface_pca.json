@@ -1,0 +1,23 @@
+{
+  "representation": "Case-sensitive character 2–4 gram TF-IDF, fit on unique train surfaces.",
+  "fit_split": "train",
+  "train_fit_surfaces": 7620,
+  "original_dimensions": 512,
+  "projected_dimensions": 2,
+  "explained_variance_ratio": [
+    0.012080717131880933,
+    0.011170645010021732
+  ],
+  "validation_selection": "Balanced sample of unique validation surfaces unseen in train.",
+  "validation_unseen_unique_by_type": {
+    "PER": 765,
+    "ORG": 275,
+    "LOC": 130,
+    "MISC": 146
+  },
+  "validation_sample_per_type": 130,
+  "validation_zero_vector_count": 38,
+  "silhouette_original": -0.011329436553298633,
+  "silhouette_projected": -0.08083612459488362,
+  "seed": 42
+}

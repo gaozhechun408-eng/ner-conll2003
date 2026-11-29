@@ -5,23 +5,26 @@ from typing import Any
 from transformers import AutoTokenizer, PreTrainedTokenizerBase
 
 
-def load_tokenizer(model_name: str) -> PreTrainedTokenizerBase:
+def load_tokenizer(source: str, *, base_model: str | None = None) -> PreTrainedTokenizerBase:
     tokenizer_kwargs: dict[str, Any] = {}
-    if "roberta" in model_name.lower():
+    if "roberta" in (base_model or source).lower():
         tokenizer_kwargs["add_prefix_space"] = True
-    return AutoTokenizer.from_pretrained(model_name, **tokenizer_kwargs)
+    return AutoTokenizer.from_pretrained(source, **tokenizer_kwargs)
 
 
 def tokenize_and_align_labels(
     examples: dict[str, list[Any]],
     tokenizer: PreTrainedTokenizerBase,
     max_length: int = 128,
+    *,
+    require_complete: bool = False,
 ) -> dict[str, list[Any]]:
+    length_options = {} if require_complete else {"max_length": max_length}
     tokenized = tokenizer(
         examples["tokens"],
         is_split_into_words=True,
-        truncation=True,
-        max_length=max_length,
+        truncation=not require_complete,
+        **length_options,
     )
 
     aligned_labels: list[list[int]] = []
@@ -29,6 +32,16 @@ def tokenize_and_align_labels(
 
     for batch_idx, tags in enumerate(tag_sequences):
         word_ids = tokenized.word_ids(batch_index=batch_idx)
+        if require_complete:
+            if len(word_ids) > max_length:
+                raise ValueError(
+                    f"A sentence needs {len(word_ids)} subwords including special tokens, "
+                    f"but data.max_length is {max_length}. Increase the configured length "
+                    "within the model limit before scoring."
+                )
+            represented = list(dict.fromkeys(index for index in word_ids if index is not None))
+            if represented != list(range(len(tags))):
+                raise ValueError("The tokenizer did not preserve all labeled words in order.")
         previous_word_idx: int | None = None
         labels: list[int] = []
 

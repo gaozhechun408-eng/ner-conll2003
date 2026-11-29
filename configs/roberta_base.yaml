@@ -3,7 +3,7 @@ name: roberta_base
 
 data:
   cache_dir: .cache/huggingface
-  max_length: 128
+  max_length: 256
 
 model:
   name: roberta-base

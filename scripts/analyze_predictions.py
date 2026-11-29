@@ -18,10 +18,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache-dir", default=".cache/huggingface")
     parser.add_argument("--max-samples", type=int, default=30)
+    parser.add_argument(
+        "--allow-legacy-truncation",
+        action="store_true",
+        help="Analyze legacy Transformer predictions that cover only sentence prefixes.",
+    )
     return parser.parse_args()
 
 
-def load_transformer_predictions(path: Path, cache_dir: str):
+def load_transformer_predictions(path: Path, cache_dir: str, allow_legacy_truncation: bool = False):
     dataset = load_conll2003(cache_dir=cache_dir)
     tokens_sequences = [list(tokens) for tokens in dataset["test"]["tokens"]]
     with np.load(path) as arrays:
@@ -30,11 +35,22 @@ def load_transformer_predictions(path: Path, cache_dir: str):
     if len(tokens_sequences) != len(gold_sequences):
         raise ValueError("Prediction count does not match the test split.")
 
-    for index, (tokens, gold, pred) in enumerate(
-        zip(tokens_sequences, gold_sequences, pred_sequences, strict=True)
+    for index, (tokens, full_gold, gold, pred) in enumerate(
+        zip(
+            tokens_sequences,
+            dataset["test"]["ner_tags"],
+            gold_sequences,
+            pred_sequences,
+            strict=True,
+        )
     ):
-        if len(gold) > len(tokens) or len(pred) != len(gold):
-            raise ValueError(f"Prediction is longer than tokens at test sentence {index}.")
+        if len(pred) != len(gold) or gold != list(full_gold[: len(gold)]):
+            raise ValueError(f"Prediction or gold labels do not match test sentence {index}.")
+        if len(gold) < len(full_gold) and not allow_legacy_truncation:
+            raise ValueError(
+                f"Prediction omits words in test sentence {index}. Re-evaluate with full "
+                "coverage, or pass --allow-legacy-truncation to inspect historical results."
+            )
         tokens_sequences[index] = tokens[: len(gold)]
 
     return tokens_sequences, gold_sequences, pred_sequences
@@ -56,14 +72,21 @@ def load_jsonl_predictions(path: Path):
 def main() -> None:
     args = parse_args()
     if args.predictions.suffix == ".npz":
-        tokens, gold, pred = load_transformer_predictions(args.predictions, args.cache_dir)
+        tokens, gold, pred = load_transformer_predictions(
+            args.predictions, args.cache_dir, args.allow_legacy_truncation
+        )
     elif args.predictions.suffix == ".jsonl":
         tokens, gold, pred = load_jsonl_predictions(args.predictions)
     else:
         raise ValueError("Predictions must be a .npz or .jsonl file.")
 
     analysis = analyze_predictions(tokens, gold, pred, max_samples=args.max_samples)
-    output = {"predictions_file": str(args.predictions), "num_sentences": len(tokens), **analysis}
+    output = {
+        "predictions_file": str(args.predictions),
+        "num_sentences": len(tokens),
+        "num_scored_words": sum(map(len, gold)),
+        **analysis,
+    }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     summary = {

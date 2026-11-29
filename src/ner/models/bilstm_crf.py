@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import torch
 from torch import nn
+from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 from torchcrf import CRF
 
 
@@ -43,9 +44,19 @@ class BiLSTMCRF(nn.Module):
         self.classifier = nn.Linear(hidden_dim * 2, num_tags)
         self.crf = CRF(num_tags, batch_first=True)
 
-    def emissions(self, input_ids: torch.Tensor) -> torch.Tensor:
+    def emissions(
+        self, input_ids: torch.Tensor, attention_mask: torch.Tensor | None = None
+    ) -> torch.Tensor:
         embedded = self.dropout(self.embedding(input_ids))
-        hidden, _ = self.lstm(embedded)
+        if attention_mask is None:
+            hidden, _ = self.lstm(embedded)
+        else:
+            lengths = attention_mask.sum(dim=1).cpu()
+            packed = pack_padded_sequence(embedded, lengths, batch_first=True, enforce_sorted=False)
+            packed_hidden, _ = self.lstm(packed)
+            hidden, _ = pad_packed_sequence(
+                packed_hidden, batch_first=True, total_length=input_ids.size(1)
+            )
         hidden = self.dropout(hidden)
         return self.classifier(hidden)
 
@@ -55,8 +66,8 @@ class BiLSTMCRF(nn.Module):
         attention_mask: torch.Tensor,
         tags: torch.Tensor,
     ) -> torch.Tensor:
-        emissions = self.emissions(input_ids)
         mask = attention_mask.bool()
+        emissions = self.emissions(input_ids, mask)
         return -self.crf(emissions, tags, mask=mask, reduction="mean")
 
     def decode(
@@ -64,5 +75,6 @@ class BiLSTMCRF(nn.Module):
         input_ids: torch.Tensor,
         attention_mask: torch.Tensor,
     ) -> list[list[int]]:
-        emissions = self.emissions(input_ids)
-        return self.crf.decode(emissions, mask=attention_mask.bool())
+        mask = attention_mask.bool()
+        emissions = self.emissions(input_ids, mask)
+        return self.crf.decode(emissions, mask=mask)

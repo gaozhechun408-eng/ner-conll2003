@@ -26,6 +26,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--debug", action="store_true")
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--run-name", type=str, default=None)
+    parser.add_argument(
+        "--no-pretrained-embeddings",
+        action="store_true",
+        help="Use randomly initialized embeddings and keep other model settings unchanged.",
+    )
     return parser.parse_args()
 
 
@@ -95,7 +100,9 @@ def evaluate(
             ):
                 length = int(attention_mask[idx].sum().item())
                 gold = gold_tags[idx][:length]
-                predicted = sentence_predictions[:length]
+                predicted = sentence_predictions
+                if len(tokens) != length or len(predicted) != length:
+                    raise ValueError("Scored labels did not cover every word in a sentence.")
                 gold_sequences.append(gold)
                 pred_sequences.append(predicted)
                 records.append(
@@ -135,9 +142,11 @@ def main() -> None:
         train_config["batch_size"] = 8
 
     pretrained_embeddings = None
+    if args.debug or args.no_pretrained_embeddings:
+        model_config["pretrained_embeddings"] = None
     embeddings_path = model_config.get("pretrained_embeddings")
     if embeddings_path:
-        payload = torch.load(Path(embeddings_path), map_location="cpu", weights_only=False)
+        payload = torch.load(Path(embeddings_path), map_location="cpu", weights_only=True)
         if payload["vocabulary"] != vocabulary.to_dict():
             raise ValueError("Embedding vocabulary does not match training vocabulary.")
         pretrained_embeddings = payload["vectors"]
@@ -145,10 +154,8 @@ def main() -> None:
     train_dataset = NERDataset(
         dataset["train"], vocabulary, max_length=data_config.get("max_length")
     )
-    validation_dataset = NERDataset(
-        dataset["validation"], vocabulary, max_length=data_config.get("max_length")
-    )
-    test_dataset = NERDataset(dataset["test"], vocabulary, max_length=data_config.get("max_length"))
+    validation_dataset = NERDataset(dataset["validation"], vocabulary)
+    test_dataset = NERDataset(dataset["test"], vocabulary)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     generator = torch.Generator().manual_seed(seed)
@@ -195,7 +202,8 @@ def main() -> None:
         weight_decay=float(train_config["weight_decay"]),
     )
 
-    run_name = args.run_name or f"bilstm_crf_seed{seed}"
+    default_name = "bilstm_crf_random" if args.no_pretrained_embeddings else "bilstm_crf"
+    run_name = args.run_name or f"{default_name}_seed{seed}"
     if args.debug:
         run_name = f"{run_name}_debug"
         checkpoint_dir = Path("artifacts/debug") / run_name
@@ -253,7 +261,7 @@ def main() -> None:
                 print(f"Early stopping at epoch {epoch}.")
                 break
 
-    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
     model.load_state_dict(checkpoint["model_state_dict"])
     test_metrics, predictions = evaluate(model, test_loader, device)
 
@@ -272,6 +280,11 @@ def main() -> None:
         "best_val_f1": best_val_f1,
         "history": history,
         "test_metrics": test_metrics,
+        "test_coverage": {
+            "sentences": len(predictions),
+            "words": sum(len(record["tokens"]) for record in predictions),
+            "gold_entities": int(test_metrics["micro"]["support"]),
+        },
         "config": config,
     }
     metrics_path = metrics_dir / f"{run_name}.json"

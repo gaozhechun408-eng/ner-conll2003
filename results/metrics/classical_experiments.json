@@ -1,0 +1,462 @@
+{
+  "dataset": "CoNLL-2003 split JSONL",
+  "seed": 42,
+  "runtime": {
+    "python": "3.10.9",
+    "numpy": "1.23.5",
+    "scikit_learn": "1.2.2"
+  },
+  "splits": {
+    "train": {
+      "sentences": 14041,
+      "tokens": 203621
+    },
+    "validation": {
+      "sentences": 3250,
+      "tokens": 51362
+    },
+    "test": {
+      "sentences": 3453,
+      "tokens": 46435
+    }
+  },
+  "cross_validation": {
+    "training_partition": "official_train",
+    "strategy": "document_group_kfold",
+    "folds": [
+      {
+        "fold": 1,
+        "training": {
+          "sentences": 9362,
+          "tokens": 133995,
+          "documents": 632
+        },
+        "held_out": {
+          "sentences": 4679,
+          "tokens": 69626,
+          "documents": 314
+        }
+      },
+      {
+        "fold": 2,
+        "training": {
+          "sentences": 9360,
+          "tokens": 136572,
+          "documents": 630
+        },
+        "held_out": {
+          "sentences": 4681,
+          "tokens": 67049,
+          "documents": 316
+        }
+      },
+      {
+        "fold": 3,
+        "training": {
+          "sentences": 9360,
+          "tokens": 136675,
+          "documents": 630
+        },
+        "held_out": {
+          "sentences": 4681,
+          "tokens": 66946,
+          "documents": 316
+        }
+      }
+    ],
+    "metric": "strict_entity_micro_f1",
+    "hmm_selection_rule": "highest_mean_fold_f1",
+    "logistic_selection_rule": "highest_mean_fold_f1_averaged_across_both_feature_sets",
+    "hmm_candidates": [
+      {
+        "minimum_word_count": 2,
+        "fold_f1": [
+          0.7422125368542495,
+          0.7225298552271667,
+          0.7501568578240683
+        ],
+        "mean_f1": 0.7382997499684948,
+        "sample_stdev_f1": 0.014223053259841972
+      },
+      {
+        "minimum_word_count": 5,
+        "fold_f1": [
+          0.6839964408287784,
+          0.6713851038497155,
+          0.7106890735303304
+        ],
+        "mean_f1": 0.6886902060696081,
+        "sample_stdev_f1": 0.02006798650252908
+      },
+      {
+        "minimum_word_count": 10,
+        "fold_f1": [
+          0.619969627942293,
+          0.604403549129149,
+          0.6309880239520959
+        ],
+        "mean_f1": 0.6184537336745126,
+        "sample_stdev_f1": 0.013356909334733526
+      }
+    ],
+    "logistic_candidates": [
+      {
+        "feature_set": "lexical",
+        "C": 0.5,
+        "fold_f1": [
+          0.598618805494422,
+          0.588273247842568,
+          0.6082405837694406
+        ],
+        "mean_f1": 0.5983775457021435,
+        "sample_stdev_f1": 0.009985854030561037
+      },
+      {
+        "feature_set": "lexical",
+        "C": 2.0,
+        "fold_f1": [
+          0.707806057159107,
+          0.6877066426209799,
+          0.7144628099173554
+        ],
+        "mean_f1": 0.7033251698991475,
+        "sample_stdev_f1": 0.01392953283765324
+      },
+      {
+        "feature_set": "lexical_shape_affixes",
+        "C": 0.5,
+        "fold_f1": [
+          0.7722687007874016,
+          0.7572740702678399,
+          0.7798004233444208
+        ],
+        "mean_f1": 0.7697810647998874,
+        "sample_stdev_f1": 0.011467362178699961
+      },
+      {
+        "feature_set": "lexical_shape_affixes",
+        "C": 2.0,
+        "fold_f1": [
+          0.8029431768997712,
+          0.7817082582968872,
+          0.8091185410334347
+        ],
+        "mean_f1": 0.7979233254100311,
+        "sample_stdev_f1": 0.014378111199272814
+      }
+    ],
+    "selected_hmm_minimum_word_count": 2,
+    "selected_logistic_C": 2.0
+  },
+  "fit_partition": "official_train",
+  "evaluation": {
+    "hmm": {
+      "validation": {
+        "micro": {
+          "precision": 0.7837744929529048,
+          "recall": 0.7674183776506227,
+          "f1": 0.7755102040816327,
+          "correct": 4560.0,
+          "predicted": 5818.0,
+          "support": 5942.0
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.7833579517479075,
+            "recall": 0.8637350705754615,
+            "f1": 0.8215853343661245,
+            "correct": 1591.0,
+            "predicted": 2031.0,
+            "support": 1842.0
+          },
+          "ORG": {
+            "precision": 0.6581071166544388,
+            "recall": 0.668903803131991,
+            "f1": 0.6634615384615385,
+            "correct": 897.0,
+            "predicted": 1363.0,
+            "support": 1341.0
+          },
+          "LOC": {
+            "precision": 0.8836497244335578,
+            "recall": 0.7855198693522046,
+            "f1": 0.831700288184438,
+            "correct": 1443.0,
+            "predicted": 1633.0,
+            "support": 1837.0
+          },
+          "MISC": {
+            "precision": 0.7951959544879899,
+            "recall": 0.6822125813449024,
+            "f1": 0.7343841214244016,
+            "correct": 629.0,
+            "predicted": 791.0,
+            "support": 922.0
+          }
+        }
+      },
+      "test": {
+        "micro": {
+          "precision": 0.7237698986975398,
+          "recall": 0.7083923512747875,
+          "f1": 0.7159985683607731,
+          "correct": 4001.0,
+          "predicted": 5528.0,
+          "support": 5648.0
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.7006874669487044,
+            "recall": 0.8194186765615337,
+            "f1": 0.7554161915621438,
+            "correct": 1325.0,
+            "predicted": 1891.0,
+            "support": 1617.0
+          },
+          "ORG": {
+            "precision": 0.6425279789335089,
+            "recall": 0.5875978326309452,
+            "f1": 0.6138364779874214,
+            "correct": 976.0,
+            "predicted": 1519.0,
+            "support": 1661.0
+          },
+          "LOC": {
+            "precision": 0.8348387096774194,
+            "recall": 0.7757793764988009,
+            "f1": 0.8042262274704784,
+            "correct": 1294.0,
+            "predicted": 1550.0,
+            "support": 1668.0
+          },
+          "MISC": {
+            "precision": 0.7147887323943662,
+            "recall": 0.5783475783475783,
+            "f1": 0.6393700787401575,
+            "correct": 406.0,
+            "predicted": 568.0,
+            "support": 702.0
+          }
+        }
+      }
+    },
+    "logistic_lexical": {
+      "validation": {
+        "micro": {
+          "precision": 0.8213768864998966,
+          "recall": 0.6686300908784921,
+          "f1": 0.7371741348919195,
+          "correct": 3973.0,
+          "predicted": 4837.0,
+          "support": 5942.0
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.787963610916725,
+            "recall": 0.6112920738327905,
+            "f1": 0.6884744726383369,
+            "correct": 1126.0,
+            "predicted": 1429.0,
+            "support": 1842.0
+          },
+          "ORG": {
+            "precision": 0.7223264540337712,
+            "recall": 0.5741983594332588,
+            "f1": 0.6398005816368925,
+            "correct": 770.0,
+            "predicted": 1066.0,
+            "support": 1341.0
+          },
+          "LOC": {
+            "precision": 0.9023314429741651,
+            "recall": 0.7795318454001089,
+            "f1": 0.8364485981308412,
+            "correct": 1432.0,
+            "predicted": 1587.0,
+            "support": 1837.0
+          },
+          "MISC": {
+            "precision": 0.8543046357615894,
+            "recall": 0.6995661605206074,
+            "f1": 0.7692307692307692,
+            "correct": 645.0,
+            "predicted": 755.0,
+            "support": 922.0
+          }
+        }
+      },
+      "test": {
+        "micro": {
+          "precision": 0.7401143401619819,
+          "recall": 0.5501062322946175,
+          "f1": 0.6311192362380662,
+          "correct": 3107.0,
+          "predicted": 4198.0,
+          "support": 5648.0
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.644343891402715,
+            "recall": 0.44032158317872605,
+            "f1": 0.5231447465099193,
+            "correct": 712.0,
+            "predicted": 1105.0,
+            "support": 1617.0
+          },
+          "ORG": {
+            "precision": 0.6755823986194995,
+            "recall": 0.47140276941601444,
+            "f1": 0.5553191489361703,
+            "correct": 783.0,
+            "predicted": 1159.0,
+            "support": 1661.0
+          },
+          "LOC": {
+            "precision": 0.8611713665943601,
+            "recall": 0.7140287769784173,
+            "f1": 0.7807276302851525,
+            "correct": 1191.0,
+            "predicted": 1383.0,
+            "support": 1668.0
+          },
+          "MISC": {
+            "precision": 0.764065335753176,
+            "recall": 0.5997150997150997,
+            "f1": 0.6719872306464485,
+            "correct": 421.0,
+            "predicted": 551.0,
+            "support": 702.0
+          }
+        }
+      }
+    },
+    "logistic_lexical_shape_affixes": {
+      "validation": {
+        "micro": {
+          "precision": 0.8227684346701164,
+          "recall": 0.856277347694379,
+          "f1": 0.8391885205343889,
+          "correct": 5088.0,
+          "predicted": 6184.0,
+          "support": 5942.0
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.8414760914760915,
+            "recall": 0.8789359391965255,
+            "f1": 0.8597981943706849,
+            "correct": 1619.0,
+            "predicted": 1924.0,
+            "support": 1842.0
+          },
+          "ORG": {
+            "precision": 0.7146814404432132,
+            "recall": 0.7695749440715883,
+            "f1": 0.741113105924596,
+            "correct": 1032.0,
+            "predicted": 1444.0,
+            "support": 1341.0
+          },
+          "LOC": {
+            "precision": 0.8779465688842326,
+            "recall": 0.9123571039738705,
+            "f1": 0.8948211425520556,
+            "correct": 1676.0,
+            "predicted": 1909.0,
+            "support": 1837.0
+          },
+          "MISC": {
+            "precision": 0.8390297684674752,
+            "recall": 0.8253796095444685,
+            "f1": 0.8321487151448879,
+            "correct": 761.0,
+            "predicted": 907.0,
+            "support": 922.0
+          }
+        }
+      },
+      "test": {
+        "micro": {
+          "precision": 0.7231046340265269,
+          "recall": 0.7818696883852692,
+          "f1": 0.751339855380689,
+          "correct": 4416.0,
+          "predicted": 6107.0,
+          "support": 5648.0
+        },
+        "per_type": {
+          "PER": {
+            "precision": 0.7285395763656634,
+            "recall": 0.808286951144094,
+            "f1": 0.7663441805922018,
+            "correct": 1307.0,
+            "predicted": 1794.0,
+            "support": 1617.0
+          },
+          "ORG": {
+            "precision": 0.6266741071428571,
+            "recall": 0.6760987357013847,
+            "f1": 0.6504488850275123,
+            "correct": 1123.0,
+            "predicted": 1792.0,
+            "support": 1661.0
+          },
+          "LOC": {
+            "precision": 0.8,
+            "recall": 0.8609112709832134,
+            "f1": 0.8293387236500144,
+            "correct": 1436.0,
+            "predicted": 1795.0,
+            "support": 1668.0
+          },
+          "MISC": {
+            "precision": 0.7575757575757576,
+            "recall": 0.7834757834757835,
+            "f1": 0.7703081232492996,
+            "correct": 550.0,
+            "predicted": 726.0,
+            "support": 702.0
+          }
+        }
+      }
+    }
+  },
+  "test_surface_novelty": {
+    "hmm": {
+      "seen": {
+        "support": 3148,
+        "correct": 2648,
+        "recall": 0.841168996188056
+      },
+      "unseen": {
+        "support": 2500,
+        "correct": 1353,
+        "recall": 0.5412
+      }
+    },
+    "logistic_lexical": {
+      "seen": {
+        "support": 3148,
+        "correct": 2481,
+        "recall": 0.7881194409148666
+      },
+      "unseen": {
+        "support": 2500,
+        "correct": 626,
+        "recall": 0.2504
+      }
+    },
+    "logistic_lexical_shape_affixes": {
+      "seen": {
+        "support": 3148,
+        "correct": 2873,
+        "recall": 0.9126429479034307
+      },
+      "unseen": {
+        "support": 2500,
+        "correct": 1543,
+        "recall": 0.6172
+      }
+    }
+  }
+}

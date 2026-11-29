@@ -78,7 +78,9 @@ def main() -> None:
         plt.bar(x + (index - 1) * width, values, width, label=row["model"], color=color)
 
     plt.xticks(x, labels)
-    plt.ylim(0.6, 1.0)
+    plt.ylim(0.0, 1.04)
+    plt.grid(axis="y", alpha=0.22)
+    plt.gca().set_axisbelow(True)
     plt.ylabel("Entity-level F1")
     plt.title("CoNLL-2003 Test Performance")
     plt.legend(frameon=False)

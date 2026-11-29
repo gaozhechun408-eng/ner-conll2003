@@ -7,6 +7,47 @@ from ner.token_alignment import (
 )
 
 
+class StubEncoding(dict):
+    def __init__(self, word_ids):
+        super().__init__(input_ids=[[0] * len(word_ids)], attention_mask=[[1] * len(word_ids)])
+        self._word_ids = word_ids
+
+    def word_ids(self, batch_index):
+        assert batch_index == 0
+        return self._word_ids
+
+
+def test_complete_alignment_scores_every_original_word():
+    def tokenizer(_words, **options):
+        assert options["truncation"] is False
+        return StubEncoding([None, 0, 0, 1, None])
+
+    encoded = tokenize_and_align_labels(
+        {"tokens": [["Washington", "today"]], "ner_tags": [[5, 0]]},
+        tokenizer=tokenizer,
+        max_length=5,
+        require_complete=True,
+    )
+    assert encoded["labels"] == [[-100, 5, -100, 0, -100]]
+
+
+@pytest.mark.parametrize(
+    ("word_ids", "max_length", "message"),
+    [
+        ([None, 0, 0, 1, None], 4, "needs 5 subwords"),
+        ([None, 0, 0, None], 5, "did not preserve all labeled words"),
+    ],
+)
+def test_complete_alignment_rejects_unscored_words(word_ids, max_length, message):
+    with pytest.raises(ValueError, match=message):
+        tokenize_and_align_labels(
+            {"tokens": [["Washington", "today"]], "ner_tags": [[5, 0]]},
+            tokenizer=lambda _words, **_options: StubEncoding(word_ids),
+            max_length=max_length,
+            require_complete=True,
+        )
+
+
 @pytest.fixture(scope="module", params=["bert-base-cased", "roberta-base"])
 def tokenizer(request):
     return load_tokenizer(request.param)

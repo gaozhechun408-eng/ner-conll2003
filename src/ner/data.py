@@ -4,10 +4,12 @@ from collections import Counter
 from typing import Any
 
 from datasets import DatasetDict, load_dataset
+from huggingface_hub import hf_hub_download
 
 from ner.labels import LABEL_NAMES, bio_to_spans
 
 DATASET_NAME = "eriktks/conll2003"
+DATASET_REVISION = "e8237f8875e4ecf7f60b07ae49691b85cf893410"
 EXPECTED_SPLITS = {
     "train": 14041,
     "validation": 3250,
@@ -17,7 +19,17 @@ ENTITY_TYPES = ["PER", "ORG", "LOC", "MISC"]
 
 
 def load_conll2003(cache_dir: str | None = None) -> DatasetDict:
-    dataset = load_dataset(DATASET_NAME, trust_remote_code=True, cache_dir=cache_dir)
+    files = {
+        split: hf_hub_download(
+            repo_id=DATASET_NAME,
+            filename=f"conll2003/conll2003-{split}.parquet",
+            repo_type="dataset",
+            revision=DATASET_REVISION,
+            cache_dir=cache_dir,
+        )
+        for split in EXPECTED_SPLITS
+    }
+    dataset = load_dataset("parquet", data_files=files, cache_dir=cache_dir)
     validate_dataset(dataset)
     return dataset
 
@@ -31,11 +43,10 @@ def validate_dataset(
     if missing_splits:
         raise ValueError(f"Missing dataset splits: {sorted(missing_splits)}")
 
-    label_names = dataset["train"].features["ner_tags"].feature.names
-    if label_names != LABEL_NAMES:
-        raise ValueError(f"Unexpected label order: {label_names}")
-
     for split, expected_size in sizes.items():
+        label_names = dataset[split].features["ner_tags"].feature.names
+        if label_names != LABEL_NAMES:
+            raise ValueError(f"Unexpected label order in {split}: {label_names}")
         if len(dataset[split]) != expected_size:
             raise ValueError(
                 f"Unexpected {split} size: {len(dataset[split])}, expected {expected_size}"
@@ -79,6 +90,7 @@ def dataset_stats(dataset: DatasetDict) -> dict[str, Any]:
 
     return {
         "dataset": DATASET_NAME,
+        "revision": DATASET_REVISION,
         "labels": LABEL_NAMES,
         "splits": split_stats,
     }

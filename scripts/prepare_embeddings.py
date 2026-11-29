@@ -15,6 +15,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build a task vocabulary embedding matrix.")
     parser.add_argument("--model-name", default="glove-wiki-gigaword-100")
     parser.add_argument("--cache-dir", default=".cache/huggingface")
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--output", type=Path, default=Path("artifacts/embeddings/glove_wiki_100.pt")
     )
@@ -37,7 +38,8 @@ def main() -> None:
     vectors = api.load(args.model_name)
 
     dimension = int(vectors.vector_size)
-    matrix = torch.randn(len(vocabulary), dimension) * 0.05
+    generator = torch.Generator().manual_seed(args.seed)
+    matrix = torch.randn(len(vocabulary), dimension, generator=generator) * 0.05
     matrix[PAD_ID].zero_()
 
     matched_vectors = []
@@ -61,6 +63,7 @@ def main() -> None:
         "vocabulary": vocabulary.to_dict(),
         "source": args.model_name,
         "dimension": dimension,
+        "seed": args.seed,
         "coverage": coverage,
         "matched_tokens": matched_tokens,
         "total_tokens": total_tokens,
@@ -72,6 +75,7 @@ def main() -> None:
         "output": str(args.output),
         "source": args.model_name,
         "dimension": dimension,
+        "seed": args.seed,
         "vocab_size": len(vocabulary),
         "matched_tokens": matched_tokens,
         "total_tokens": total_tokens,

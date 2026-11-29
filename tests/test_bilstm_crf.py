@@ -44,6 +44,17 @@ def test_emissions_shape():
     assert emissions.shape == (2, 5, 9)
 
 
+def test_emissions_and_predictions_are_invariant_to_right_padding():
+    model = make_model().eval()
+    alone = torch.tensor([[1, 2, 3]])
+    batch, mask, _ = make_batch()
+    with torch.inference_mode():
+        expected = model.emissions(alone, torch.ones_like(alone))
+        actual = model.emissions(batch, mask)[0, :3]
+        torch.testing.assert_close(actual, expected[0])
+        assert model.decode(alone, torch.ones_like(alone))[0] == model.decode(batch, mask)[0]
+
+
 def test_loss_is_finite_and_backward_works():
     input_ids, attention_mask, tags = make_batch()
     model = make_model()
