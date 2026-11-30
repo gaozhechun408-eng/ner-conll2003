@@ -1,16 +1,18 @@
 # Named Entity Recognition on CoNLL-2003
 
-CS5489 Machine Learning · Course Project · Group 95
+CS5489 Machine Learning - Course Project - Group 95
 
 **Zhechun GAO and Qiyan ZHANG**
 
 ## Abstract
 
-We compare sequence and token classification approaches to English named entity recognition on CoNLL-2003. New experiments tune a supervised hidden Markov model (HMM) and sparse logistic regression by document-grouped cross-validation, and isolate the contribution of orthographic features at a fixed classifier setting. Test F1 rises from **63.11 to 75.13** with the richer representation, and the HMM reaches **71.60**. We also analyze character representations with training-fit PCA. Archived BiLSTM-CRF, BERT and RoBERTa results provide a neural comparison, with their original evaluation coverage reported explicitly.
+We compare several sequence and token-classification models on English CoNLL-2003. The CPU experiments use document-grouped cross-validation to tune a supervised HMM and sparse logistic regression. With the classifier held fixed, adding orthographic features raises test F1 from 63.11 to 75.13; the HMM reaches 71.60. We also use training-only PCA to examine whether character features separate entity types. The BiLSTM-CRF, BERT and RoBERTa results are kept as earlier neural runs, with their smaller gold coverage noted.
 
 ## 1. Task and data
 
-Named entity recognition identifies the span and type of a mention in text. We predict BIO tags for **person (PER), organization (ORG), location (LOC)** and **miscellaneous (MISC)** entities. Our questions are whether lexical cues help independent token decisions, what a sequence model captures that those decisions miss, and which failure modes persist across model families.
+Named entity recognition identifies the span and type of a mention in text. We predict BIO tags for person (PER), organization (ORG), location (LOC) and miscellaneous (MISC) entities.
+
+The CPU experiments ask how much lexical context helps when each token is classified independently, and whether a sequence model can recover information that those local decisions miss. We then compare the remaining errors across model families.
 
 | Official split | Documents | Sentences | Tokens | Gold entities |
 |---|---:|---:|---:|---:|
@@ -22,23 +24,19 @@ The new experiments read the four-column English CoNLL-2003 files, retain docume
 
 ![Data diagnostics](../results/figures/data_diagnostics.png)
 
-*Figure 1. Entity class makeup and token or entity novelty across the official splits. OOV uses case-sensitive token occurrences. Unseen entity occurrences use case-folded full mention strings.*
-
-<!-- pagebreak -->
-
 ## 2. Representation and model design
 
 ### 2.1 Supervised HMM with BIO Viterbi decoding
 
-The HMM estimates transition and emission probabilities from labeled sentences. A BIO mask removes illegal transitions, and Viterbi decoding chooses the best legal tag sequence. Rare tokens are mapped to shape signatures, so unknown names can share evidence with training tokens. This tests how a transition-aware model performs with little context beyond the token and its shape.
+The HMM estimates transition and emission probabilities from labeled sentences. Illegal BIO transitions are masked during Viterbi decoding. Rare tokens are mapped to shape signatures so that names with similar forms can share statistics. The model has little context beyond the current token and its shape, which makes it a useful check on how far transitions alone can go.
 
 ### 2.2 Sparse logistic regression with a fixed-model ablation
 
-The base feature set records the current lowercased token and its lowercased left and right neighbors. The expanded representation adds spelling and orthographic cues, including capitalization, word shape, affixes and numeric patterns. These cues can generalize to unseen words because forms such as capitalized surnames and hyphenated descriptors recur across documents. Both variants use the same classifier, training data and regularization. A shared regularization strength makes the test difference interpretable as a feature-set comparison under that experimental setting.
+The base representation uses the lowercased current token and its lowercased left and right neighbors. The expanded representation adds capitalization, word shape, affixes and numeric patterns. These features are useful for names that do not appear in training but have familiar forms, such as capitalized surnames or hyphenated descriptions. Both variants use the same classifier, training split and regularization strength.
 
 ### 2.3 Neural models in the archived experiments
 
-The BiLSTM-CRF uses pretrained 100-dimensional GloVe embeddings, a bidirectional LSTM and a CRF that learns adjacent tag preferences. It provides a recurrent sequence baseline. BERT-base-cased and RoBERTa-base fine-tune contextual representations using a token-classification head. We expected contextual inputs to help recognize entities whose surface forms are unseen or ambiguous. Keeping the fine-tuning recipe close makes BERT and RoBERTa a useful descriptive comparison, although their tokenizers and pretrained checkpoints also differ.
+The BiLSTM-CRF uses 100-dimensional GloVe vectors, a bidirectional LSTM and a CRF layer. It serves as the recurrent sequence baseline. BERT-base-cased and RoBERTa-base are fine-tuned with a token-classification head. Both Transformer runs use the same schedule and data splits. The comparison is descriptive rather than a controlled test of pretraining because their tokenizers and pretrained checkpoints differ.
 
 | Archived setup | BiLSTM-CRF | BERT / RoBERTa |
 |---|---|---|
@@ -50,11 +48,9 @@ The BiLSTM-CRF uses pretrained 100-dimensional GloVe embeddings, a bidirectional
 
 ## 3. Evaluation protocol
 
-The primary metric is **strict entity-level micro F1**. A prediction is correct when the entity type and both span boundaries match. Precision divides correct predictions by predicted spans. Recall divides correct predictions by gold spans. We convert BIO tags back to original word spans before scoring. In the Transformer pipeline, we score the first piece of each word and mask continuation pieces and special tokens.
+The primary metric is strict entity-level micro F1. A prediction is correct when the entity type and both span boundaries match. Precision divides correct predictions by predicted spans. Recall divides correct predictions by gold spans. We convert BIO tags back to original word spans before scoring. In the Transformer pipeline, we score the first piece of each word and mask continuation pieces and special tokens.
 
-For the CPU models, tuning uses three folds within official train, grouped by document. Feature extraction that learns a vocabulary and every model fit stay within the training portion of each fold. We use mean held-out fold F1 for selection. The logistic setting is picked by the average of both representation-level CV means. After selection, each configuration is refit once on official train. Official validation and test are then scored with the locked settings. Test labels play no part in parameter selection.
-
-<!-- pagebreak -->
+For the CPU models, tuning uses three folds within the official training split, grouped by document. Feature extraction that learns a vocabulary and every model fit stay within the training portion of each fold. We use mean held-out fold F1 for selection. The logistic setting is chosen by the average of both representation-level CV means. The selected setting is then refit on the full training split. Official validation and test are scored after this refit.
 
 ## 4. Cross-validation and feature ablation
 
@@ -70,7 +66,7 @@ The held-out folds contain 314, 316 and 316 documents, with 4,679, 4,681 and 4,6
 | Logistic, expanded | C = 0.5 | 77.23 | 75.73 | 77.98 | 76.98 ± 1.15 |
 | Logistic, expanded | C = 2 | 80.29 | 78.17 | 80.91 | **79.79 ± 1.44** |
 
-The HMM selects a minimum count of 2, preserving more lexical emissions. Both logistic variants use C = 2. The gain from expanded features appears in every fold and persists on the held-out test set.
+The HMM selects a minimum count of 2, which keeps more lexical emissions. Both logistic variants use C = 2.
 
 | Model and features | Dev F1 | Test precision | Test recall | Test F1 |
 |---|---:|---:|---:|---:|
@@ -78,21 +74,19 @@ The HMM selects a minimum count of 2, preserving more lexical emissions. Both lo
 | Logistic, lexical | 73.72 | 74.01 | 55.01 | 63.11 |
 | Logistic, expanded | 83.92 | 72.31 | 78.19 | **75.13** |
 
-At fixed model and C, the richer feature set gives **+12.02 test F1 points**, with a 23.18-point recall increase and a 1.70-point precision decrease. PER improves from **52.31 to 76.63 F1**. ORG remains the weakest class of the expanded model at **65.04 F1**. The feature additions were evaluated jointly, so this experiment estimates their combined effect.
+The expanded feature set improves every fold and remains better on test. With the model and C held fixed, test F1 increases by 12.02 points, mainly from recall (+23.18 points); precision falls by 1.70 points. PER improves from 52.31 to 76.63 F1, while ORG remains the weakest class at 65.04 F1. Because shape and affix features were added together, the experiment measures their combined effect rather than separate contributions.
 
 ## 5. Data profile and surface novelty
 
-The O tag accounts for **83.28%** of training tokens. Entity results therefore use span F1 as the headline metric. MISC contributes only **14.63%** of train entities and **12.43%** of test entities. Reporting per-type results makes a weak MISC result visible even when the aggregate improves.
+The O tag accounts for 83.28% of training tokens. Entity results therefore use span F1 as the headline metric. MISC contributes only 14.63% of train entities and 12.43% of test entities. Reporting per-type results makes a weak MISC result visible even when the aggregate improves.
 
-The test split has more case-sensitive OOV token occurrences than validation (**12.18% vs. 8.36%**). The difference is larger for case-folded, whole-entity surfaces (**44.26% vs. 30.55%** unseen). In test, **84.72%** of PER occurrences have a surface absent from train, compared with **15.23%** for LOC. This suggests a reason to test how strongly each representation depends on surface familiarity. The archived neural summaries lack the complete predictions needed to establish a recall-by-novelty relationship there.
+The test split has more case-sensitive OOV token occurrences than validation (12.18% vs. 8.36%). The difference is larger for case-folded, whole-entity surfaces (44.26% vs. 30.55% unseen). In test, 84.72% of PER occurrences have a surface absent from train, compared with 15.23% for LOC.
 
-Of the 5,648 test entities, 3,148 have a case-folded surface seen in training and 2,500 are unseen. The expanded logistic representation raises recall from **78.81% to 91.26%** on seen surfaces and from **25.04% to 61.72%** on unseen surfaces. This is 917 additional exact matches on unseen entities and 392 on seen entities. Both the boundary and type must match. It is a direct test of the generalization hypothesis for our CPU feature comparison.
-
-<!-- pagebreak -->
+These differences suggest that surface familiarity may be more important on test than on validation. The archived Transformer predictions do not cover every entity, so we cannot test that relationship reliably for the neural models. For the CPU models, we split test entities by whether their case-folded surface appeared in training. The expanded logistic representation raises recall from 78.81% to 91.26% on seen surfaces and from 25.04% to 61.72% on unseen surfaces. These counts use exact span and type matches.
 
 ## 6. Archived neural results and error analysis
 
-These are the original seed-42 runs. Their gold support differs by a few entities because the archived Transformer runs truncated long wordpiece sequences at 128 pieces. The CPU experiments score all 5,648 test entities. The neural values below preserve their original provenance.
+The neural results below come from the original seed-42 runs. Their gold support differs slightly because the 128-subword limit removed the end of a few long sentences. We keep the original values and report the gold counts alongside them. Fresh runs should use the updated full-coverage setting.
 
 | Model | Precision | Recall | F1 | PER F1 | ORG F1 | LOC F1 | MISC F1 | Gold |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -100,36 +94,31 @@ These are the original seed-42 runs. Their gold support differs by a few entitie
 | BERT-base | 90.37 | 91.96 | 91.16 | 96.06 | 89.45 | 93.29 | 79.37 | 5,644 |
 | RoBERTa-base | 91.15 | 92.72 | 91.93 | 96.66 | 90.39 | 93.48 | 81.38 | 5,645 |
 
-The archived Transformer runs have much higher recall and fewer misses than BiLSTM-CRF. PER is the weakest class for BiLSTM-CRF (71.28 F1, 59.18 recall). MISC is the weakest class for both Transformers. RoBERTa leads BERT by 0.77 F1 points in this run. Architecture, tokenization and training recipe changed together with the pretrained representation. The results compare full systems and leave the isolated contribution of pretraining unmeasured.
+The archived Transformer runs have much higher recall and fewer misses than BiLSTM-CRF. PER is the weakest class for BiLSTM-CRF (71.28 F1, 59.18 recall). MISC is the weakest class for both Transformers. RoBERTa leads BERT by 0.77 F1 points in this run. Architecture, tokenization and training recipe changed together with the pretrained representation, so the results compare full systems.
 
 ![Archived neural error counts](../results/figures/archived_error_composition.png)
 
-*Figure 2. Counts from a shared overlap-based error heuristic. Gold support is displayed beside each model. The categories are descriptive and may depend on how overlapping spans are paired.*
+Both Transformers reduce missed spans (1,293 to 145 and 121) and boundary errors (221 to 83 and 69). Type confusions (136 to 226 and 221) and spurious predictions (185 to 244 and 218) increase.
 
-Both Transformers reduce missed spans (1,293 to 145 and 121) and boundary errors (221 to 83 and 69). Type confusions (136 to 226 and 221) and spurious predictions (185 to 244 and 218) increase. For example, all three models returned **World Cup** for the annotated **1995 World Cup**. RoBERTa also interpreted a sports-context **CHINA** as LOC where the annotation says PER. The former is a concrete boundary miss. The latter illustrates the value of reviewing ambiguous gold labels.
-
-<!-- pagebreak -->
+All three models shorten 1995 World Cup to World Cup. RoBERTa also labels CHINA as LOC in a sports headline where the gold type is PER. That prediction is plausible from the local sports context, but the gold label assigns PER.
 
 ## 7. What PCA reveals about entity surfaces
 
-We fit TF-IDF with up to 512 character 2–4-gram features and two-component PCA on **7,620 unique training entity surfaces**. We project **520 unique validation surfaces absent from train**, with 130 per entity type. Class labels guide sampling and visualization. The vectorizer and PCA fit use only strings from train. This diagnostic asks whether spelling alone separates the four entity classes.
+We fit a character 2-4-gram TF-IDF representation and a two-component PCA to 7,620 unique training entity surfaces. The validation set contains 520 surfaces that do not occur in training, with 130 sampled from each type. The vectorizer and PCA use only training strings. The plot shows whether spelling alone is enough to separate entity types.
 
 ![Entity surface PCA](../results/figures/entity_surface_pca.png)
 
-*Figure 3. Training-fit PCA of balanced, unseen validation surfaces. Each panel highlights one gold type and shows the others in gray. The two components explain 2.33% of training variance.*
-
-The class silhouette was **-0.011** before projection and **-0.081** in two dimensions. Of the validation surfaces, 38 had no retained n-grams. The weak separation in the original space and low variance retained in two dimensions limit what we can infer from the plot. The result supports using spelling cues alongside sentence context. Contextual embeddings are outside this diagnostic.
+Class silhouette is -0.011 in the original space and -0.081 after projection. The two components explain 2.33% of training variance, and 38 validation surfaces have no retained n-grams. Character form alone therefore provides limited class separation.
 
 ## 8. Conclusions and limitations
 
-The fixed-classifier ablation shows that orthographic cues recover many entities that sparse lexical context misses. The HMM reaches a test F1 between the two logistic variants. The archived neural runs use a single seed and slightly different gold coverage. A full-coverage checkpoint rerun and additional seeds would clarify whether the small BERT–RoBERTa gap is stable. The experiments cover English newswire, so generalization to other domains or languages remains open.
+The fixed-classifier comparison shows that orthographic cues recover many entities missed by lexical context alone. The HMM falls between the two logistic variants. The neural runs are based on one seed and slightly different gold coverage, so the small BERT-RoBERTa gap should not be treated as stable. Further runs should use full coverage and additional seeds.
+
+The experiments cover English newswire only. Generalization to other domains or languages remains open.
 
 ### References
 
-Tjong Kim Sang, E. F. and De Meulder, F. (2003). [Introduction to the CoNLL-2003 Shared Task](https://aclanthology.org/W03-0419/).
-
-Pennington, J., Socher, R. and Manning, C. D. (2014). [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/).
-
-Devlin, J. et al. (2019). [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://aclanthology.org/N19-1423/).
-
-Liu, Y. et al. (2019). [RoBERTa: A Robustly Optimized BERT Pretraining Approach](https://arxiv.org/abs/1907.11692/).
+1. Tjong Kim Sang and De Meulder. Introduction to the CoNLL-2003 Shared Task: Language-Independent Named Entity Recognition. 2003.
+2. Devlin et al. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. 2019.
+3. Liu et al. RoBERTa: A Robustly Optimized BERT Pretraining Approach. 2019.
+4. Pennington et al. GloVe: Global Vectors for Word Representation. 2014.
